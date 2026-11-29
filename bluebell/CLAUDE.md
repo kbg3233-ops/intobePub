@@ -107,6 +107,18 @@
 - **하단 메뉴 News**: 권한에 따라 My team 대신 News 아이콘·메뉴가 보임 (Figma 컴포넌트 "하단 메뉴 / News" `1801:1289`) → `app/inc/footer.jsp`에 News 메뉴 마크업을 **주석으로** 넣고(My team 바로 아래), 아이콘 `ico_tab_news.svg` + `.tb-news` CSS만 추가. 권한 판단·News 링크 주소는 개발 몫 (링크 `#`)
 - **개발 영역은 건드리지 않기** (사용자 요청): 권한 분기 같은 로직은 만들지 않고 퍼블(마크업·CSS·이미지)만 작업. 경우에 따라 바뀌는 부분은 주석 마크업으로 넘긴다
 
+### 2026-11-26
+
+- **모바일 앱 퍼블 → GitLab `intobe/project/bluebell-mobile-app` 첫 업로드** (사용자 결정): `http://122.99.198.174/intobe/project/bluebell-mobile-app.git` main에 커밋 `db6fc54`로 push. 이력 없이 **파일만** 올림.
+  - 넣은 것: `app/` 전체(`app/CLAUDE.md` 제외) + app이 `../../`로 쓰는 공통 파일 `js/common.js`, `js/chart.js`, `js/chartjs-plugin-datalabels.js`, `path/path.css`, `path/path.js` → 폴더 구조를 `bluebell/`과 같게 둬서 경로 수정 없음
+  - 앞으로 app을 고치면 GitHub(intobePub)와 이 GitLab 저장소 **둘 다** 반영해야 함 (GitLab 쪽은 저장소를 받아 바뀐 파일을 같은 경로에 복사 → 커밋·push)
+  - PC 화면(bluebell 나머지)은 옮기지 않음
+
+### 2026-11-30
+
+- **C 드라이브 컴퓨터에 GitLab `bluebell-mobile-app` 받음**: `C:\work\gitlab\bluebell-mobile-app` (커밋 `db6fc54`까지, 작성자 `bg` 설정됨). 퍼블 `bluebell/app`과 내용 같음 (`guide_android.jsp`, `guide_ios.jsp`는 줄바꿈만 다름)
+- 이 컴퓨터의 `C:\work\gitlab`에는 `kmu-advisor`(다른 프로젝트)도 있음. 운영 소스 `C:\work\bluebell`은 이 컴퓨터에 없음
+
 ## PC 작업 기록
 
 ### 2026-10-30 알림 드롭다운 · 헤더 메뉴
