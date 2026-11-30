@@ -6,6 +6,13 @@
 	request.setAttribute("tabbarOn", "team");
 %>
 <%@ include file="../inc/sub_header.jsp" %>
+<!-- 버튼형 탭 (Figma 탭예시) -->
+<div class="tab-btn org-tab" role="group" aria-label="정보 구분">
+	<button type="button" class="active" aria-pressed="true">기본정보</button>
+	<button type="button" aria-pressed="false">역량정보</button>
+	<button type="button" aria-pressed="false">스펙/경력정보</button>
+</div>
+
 <!-- 외부 조직도 링크 -->
 <div class="org-link full-bg">
 	<a href="#">오피스 조직도</a>

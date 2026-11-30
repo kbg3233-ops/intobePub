@@ -182,6 +182,7 @@
 	.course-search .paging { padding: calc(24 * var(--px)) var(--init-layout-padding) calc(40 * var(--px)); }
 
 /* My team - 조직도 */
+	.org-tab { padding: calc(12 * var(--px)) var(--init-layout-padding); } /* 탭 위아래 12 (시안 탭예시, 사용자 요청) */
 	.org-link { --full-bg: var(--bg-page); position: relative; display: flex; gap: calc(12 * var(--px)); padding: calc(20 * var(--px)) var(--init-layout-padding); }
 	.org-link a { display: flex; place-items: center; place-content: center; gap: calc(6 * var(--px)); flex: 1; min-width: 0; height: calc(64 * var(--px)); padding-inline: calc(17 * var(--px)); border-radius: calc(4 * var(--px)); background: white; font-weight: 500; font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); color: var(--text-primary); white-space: nowrap; }
 	.org-link a::after { content: ""; width: calc(14 * var(--px)); height: calc(14 * var(--px)); background: url("../images/ico/ico_arrow_up_r.svg") no-repeat center / contain; }
