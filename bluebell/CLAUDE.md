@@ -64,7 +64,7 @@
 
 - [ ] **개발자·팀장에게 확인**: ① 퍼블 수정본을 어떻게 전달하나 (GitHub 링크 / 파일 전달 / GitLab 직접) ② 운영 `resources`를 퍼블이 직접 수정해도 되나 → 답에 따라 작업 방식 정리
 - [ ] PC 메인 공지/FAQ 줄: FAQ 쪽 "더보기"가 영역 밖으로 밀림 (원인 `custom.css`의 `.part-content { white-space: nowrap }`, `.part-content a { font-size: 14px }`). 이 규칙은 모든 화면에 걸리므로 `.main-notice-faq .part-content`처럼 메인에만 덮어써서 고칠 것
-- [ ] 헤더 메뉴 작업: `custom.css` "메인/서브 메뉴 정렬 (영문 메뉴 대응)"(nskim)이 대메뉴를 같은 폭으로 나누고 `.h-sub-menu > ul { width: auto !important }`로 **하위 메뉴 `--w`를 무시**함 → 이 규칙 기준으로 맞출 것. 운영 메뉴 이름은 DB, 하위 메뉴 폭은 `handleMenuWidth` 스크립트(`WEB-INF/views/layout/header.jsp`)라서 개발자에게 메모로 전달
+- [x] 헤더 메뉴 작업 (2026-12-01 완료, 아래 대화 기록): nskim 같은 폭 규칙을 없애고 원래 디자인(글자 폭 + 같은 간격)으로 되돌림, 하위 메뉴 `--w` 다시 사용. **개발자에게 전달**: 운영 `handleMenuWidth`(`WEB-INF/views/layout/header.jsp`)가 `--w`를 위 메뉴 폭으로 넣는지 확인 (퍼블은 `front.js` `gnbSubWidth`가 같은 일을 함)
 - [ ] `page/login.jsp` placeholder가 `비밀번호를 입력하세요!`로 되어 있음 (10/27·10/29 "test" 커밋에서 바뀐 것으로 보임) → 되돌릴지 사용자 확인
 - [ ] 개발자에게 전달: 선임 커밋 `c8bd243`(2025-12-12) 중 운영에 빠진 것 — 탭 버튼 좌우 여백 `--tab-btn-pd-x: 20px`(운영 0), PC My 학습현황 `.main-learning-stat` 글자 15px·자간 -1px
 - [ ] PC `li.read` 파란 글씨, 모바일 알림(`m-alarm.jsp`) 미적용, PC 전체 Pretendard 전환 여부 (아래 PC 작업 기록 참고)
@@ -140,6 +140,11 @@
   - 결함 아님으로 정리: 1280 FAQ 화면 넘침 (스크린샷 자르기 착오), MY진단 표 오른쪽 잘림 (가로 스크롤 영역 + 표가 **이미지**라 세로 글자도 이미지 몫)
   - 개발·데이터 몫: `&amp;amp;` 이중 변환, "Job Funtional" 오타, 메인 차트 0값 라벨 겹침·기울어짐(Chart.js 설정, 확인 필요)
   - `contents_l.jsp` 인기검색어 줄 왼쪽 잘림: 위 size.css 수정 때문이었음 → 되돌려서 해결
+  - **1280 가로(T3, PC 화면) 결함** (사용자 "1,2,3 다해줘"):
+    - ① 헤더 메뉴 간격 들쭉날쭉: `custom.css` nskim `.h-gnb > li { flex: 1 }`·`.h-sub-menu > ul { flex: 1 !important; width: auto !important }` 제거 → `layout.css` 원래 `space-between` + 하위 메뉴 `--w`. 퍼블 `front.js` `$.fn.gnb`에 `gnbSubWidth()` 추가 (위 메뉴 li 폭·오른쪽 여백을 하위 ul에 복사, resize·폰트 로드 때 다시)
+    - ② 배지: 결재 배지 li에 `padding-right: 30px` (화면 끝으로 안 나가게), 알림 배지 `layout.css` `.txt-alarm` top -5→-12px, right -27→-24px (종 아이콘 안 가리게)
+    - ③ 메인 하단 박스 설명·Go 버튼 붙음: `.main-bottom .box-type-06 { gap: 20px }` + 버튼 `flex-shrink: 0`
+    - MY진단 표 세로 글자 한 글자씩: 표가 이미지(`img_bbk_capability_02_en.png`) → 영문 이미지 새로 만들지 사용자 결정 필요
   - 운영 반영은 아직 (전달 방법 미정)
 
 ## PC 작업 기록

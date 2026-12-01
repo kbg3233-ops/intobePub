@@ -1143,10 +1143,11 @@
 		.test-wrap table tbody tr:last-child td { border-bottom: 0; }
 
 	/* 메인/서브 메뉴 정렬 (영문 메뉴 대응) */
-		.h-wrap .h-gnb { display: flex; flex: 1; }
-		.h-wrap .h-gnb > li { flex: 1; text-align: center; white-space: nowrap; }
-		.h-sub-menu-wrap .h-sub-menu { display: flex; flex: 1; }
-		.h-sub-menu-wrap .h-sub-menu > ul { flex: 1 !important; width: auto !important; text-align: center; }
+		/* 2026-12-01: 모든 칸 같은 폭(flex: 1)이면 긴 영문 메뉴가 칸을 넘쳐 간격이 들쭉날쭉 → 원래 디자인(글자 폭 + 같은 간격 space-between)으로.
+		   하위 메뉴 칸 폭 --w는 위 메뉴 폭에 맞춤 (퍼블 front.js gnbSubWidth / 운영 handleMenuWidth) → 가운데가 위 메뉴와 맞음 */
+		.h-wrap .h-gnb > li { text-align: center; white-space: nowrap; }
+		.h-wrap .h-gnb > li:has(.txt-alarm-02) { padding-right: 30px; } /* 결재 배지(right: -27px)가 화면 끝으로 나가지 않게 자리 확보 */
+		.h-sub-menu-wrap .h-sub-menu > ul { flex: none; text-align: center; }
 		.h-sub-menu-wrap .h-sub-menu > ul > li > a { white-space: nowrap; }
 
 	/* 역량진단 안내 문구 (영문 한 줄 처리) */
@@ -1227,7 +1228,8 @@
 		}
 
 	/* 페이지 7: Go 버튼과 화살표 한줄 처리 */
-		.main-bottom .box-type-06 a[class*="btn-type"] { flex-wrap: nowrap !important; gap: 5px; }
+		.main-bottom .box-type-06 { gap: 20px; } /* 설명 글자와 Go 버튼 사이 간격 (영문 길 때 붙음, 2026-12-01) */
+		.main-bottom .box-type-06 a[class*="btn-type"] { flex-wrap: nowrap !important; flex-shrink: 0; gap: 5px; }
 		.main-bottom .box-type-06 a[class*="btn-type"] .ic-ur-arrow { flex-shrink: 0; }
 
 	/* 페이지 10: 차수정보(Session Information) 날짜 표시 - 영문 모드 대응 */

@@ -82,6 +82,20 @@ $.fn.gnb = function () {
 	$(".h-wrap").on("mouseleave", function () {
 		$hSubMenu.removeClass("active");
 	});
+
+	// 하위 메뉴 칸 폭(--w)을 위 메뉴 폭에 맞춤 → 하위 메뉴 가운데가 위 메뉴 가운데와 맞음 (운영 handleMenuWidth와 같은 역할, 2026-12-01)
+	function gnbSubWidth() {
+		var $subUl = $hSubMenu.find(".h-sub-menu > ul");
+		$gnb.find(".h-gnb > li").each(function (i) {
+			if (!$subUl[i]) return;
+			$subUl[i].style.setProperty("--w", this.getBoundingClientRect().width + "px");
+			$subUl[i].style.boxSizing = "border-box";
+			$subUl[i].style.paddingRight = getComputedStyle(this).paddingRight; // 배지 자리 여백도 같게 → 가운데 맞춤
+		});
+	}
+	gnbSubWidth();
+	$(window).on("resize load", gnbSubWidth);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(gnbSubWidth);
 };
 
 /* Main Header */
