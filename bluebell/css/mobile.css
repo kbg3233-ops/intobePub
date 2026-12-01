@@ -713,6 +713,7 @@
 			.main-learning-stat { --m-mark-gap-x: 6.94vmin; --m-mark-ft-s: 3.61vmin; grid-auto-flow: row; }
 			.main-learning-stat > *:nth-child(odd):before { display: none; }
 			.main-learning-stat .part-content { display: flex; place-content: space-between; }
+			.main-learning-stat > *:last-child:nth-child(odd) { grid-column: 1 / -1; } /* 2칸 배치에서 홀수 마지막 항목은 한 줄 전체 (영문 "Competency Diagnosis Result" 잘림·숫자 안 보임, 2026-12-01) */
 			.main-notice-faq { grid-auto-flow: row; gap: 3.33vmin; }
 			.main-notice-faq > *:before { display: none; }
 			.main-bottom { background: url("../images/img/bg_main_bottom_m.png") center no-repeat; background-size: cover;  padding: 45px 0; }

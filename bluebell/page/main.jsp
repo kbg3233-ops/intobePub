@@ -115,6 +115,7 @@
 												padding: { top: 0, bottom: 0 }
 											},
 											datalabels: {
+												display: function (ctx) { return ctx.dataset.data[ctx.dataIndex] > 0; }, // 0은 숫자 안 띄움 (막대 없이 "0 0"이 바닥에 몰림)
 												anchor: 'end',
 												align: 'end',
 												font: { size: getResponsiveSize(18, 12) },
@@ -125,7 +126,24 @@
 										scales: {
 											x: {
 												grid: { display: false },
-												ticks: { color: 'black', font: { size: getResponsiveSize(24, 15) } }
+												ticks: {
+													color: 'black',
+													font: function (c) { // 이웃 라벨끼리 겹치면(영문) 안 겹치게 글자 줄임 (최소 8px), 안 겹치면 원래 크기
+														var size = getResponsiveSize(24, 15), labels = c.chart.data.labels, mobile = window.innerWidth <= 1024;
+														var slot = (c.chart.width - getResponsiveSize(60, 40)) / labels.length, gap = 4;
+														var m = document.createElement('canvas').getContext('2d'), w = [], need = 0;
+														m.font = size + 'px ' + Chart.defaults.font.family;
+														labels.forEach(function (l) { w.push(Math.max.apply(null, (mobile ? String(l).split(/\s+/) : [String(l)]).map(function (t) { return m.measureText(t).width; }))); });
+														for (var i = 1; i < w.length; i++) need = Math.max(need, (w[i - 1] + w[i]) / 2 + gap);
+														return { size: need > slot ? Math.max(8, Math.floor(size * slot / need)) : size };
+													},
+													maxRotation: 0, // 기울이지 않음 (좁은 폰에서 기울어지며 겹침)
+													autoSkip: false,
+													callback: function (value) { // 모바일: 띄어쓰기 기준 줄바꿈 (영문 "Job Functional")
+														var label = this.getLabelForValue(value);
+														return (window.innerWidth <= 1024 && /\s/.test(label)) ? label.split(/\s+/) : label;
+													}
+												}
 											},
 											y: {
 												beginAtZero: true,

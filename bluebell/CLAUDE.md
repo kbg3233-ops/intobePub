@@ -144,7 +144,11 @@
     - ① 헤더 메뉴 간격 들쭉날쭉: `custom.css` nskim `.h-gnb > li { flex: 1 }`·`.h-sub-menu > ul { flex: 1 !important; width: auto !important }` 제거 → `layout.css` 원래 `space-between` + 하위 메뉴 `--w`. 퍼블 `front.js` `$.fn.gnb`에 `gnbSubWidth()` 추가 (위 메뉴 li 폭·오른쪽 여백을 하위 ul에 복사, resize·폰트 로드 때 다시)
     - ② 배지: 결재 배지 li에 `padding-right: 30px` (화면 끝으로 안 나가게), 알림 배지 `layout.css` `.txt-alarm` top -5→-12px, right -27→-24px (종 아이콘 안 가리게)
     - ③ 메인 하단 박스 설명·Go 버튼 붙음: `.main-bottom .box-type-06 { gap: 20px }` + 버튼 `flex-shrink: 0`
-    - MY진단 표 세로 글자 한 글자씩: 표가 이미지(`img_bbk_capability_02_en.png`) → 영문 이미지 새로 만들지 사용자 결정 필요
+    - MY진단 표 세로 글자 한 글자씩: 표가 이미지(`img_bbk_capability_02_en.png`)
+  - **역할 구분 (사용자 2026-12-01)**: 새 이미지는 **디자이너 몫**(사용자가 안 함), 오타·`&amp;amp;` 같은 건 **개발자가 알아서** → 퍼블은 "내 할 일만" 정리·작업
+  - **360 폰(P1) 결함**: MY진단 화면 밀림·원 글자·글자 끊김은 위에서 이미 고침. 새로 고친 것 (메인):
+    - 학습현황 숫자 줄: 2칸 배치에서 홀수 마지막 항목 한 줄 전체 (`mobile.css` `.main-learning-stat > *:last-child:nth-child(odd)`) → 영문 "Competency Diagnosis Result" 잘림·숫자 안 보임 해결
+    - 차트(`main.jsp`): x축 라벨 기울이지 않음(`maxRotation: 0`), 이웃 라벨이 겹치면 글자를 칸에 맞게 줄임(최소 8px, 한글은 원래 크기), 모바일은 띄어쓰기로 줄바꿈("Job / Functional"), 0값 숫자 라벨 숨김
   - 운영 반영은 아직 (전달 방법 미정)
 
 ## PC 작업 기록
