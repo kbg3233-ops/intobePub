@@ -272,8 +272,8 @@ img.en { display: inline-block !important; }
     min-width: 150px !important;
 }
 
-/* 모바일 (768px 이하) - white-space: nowrap 해제 */
-@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+/* 모바일 (1024px 이하) - white-space: nowrap 해제 */
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
     /* 모바일 메뉴 패널이 화면을 넘지 않도록 body overflow 설정 */
     body {
         overflow-x: hidden !important;
@@ -418,7 +418,7 @@ img.en { display: inline-block !important; }
 }
 
 /* Training Structure - MyPick Language Training 박스 오버플로우 수정 (모바일 영문) */
-@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
     /* 전체 레이아웃 너비 제한 */
     .sub-contents .layout-inner {
         max-width: 100vw !important;

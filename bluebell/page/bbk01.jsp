@@ -27,7 +27,7 @@
 							<option>2025 BBK 역량진단 (2025.09.01-2025.09.30)</option>
 						</select>
 					</div>
-					<button type="button" class="btn-type">시작하기</button>
+					<button type="button" class="btn-type" style="--flex-sh: 0;">시작하기</button>
 				</div>
 
 				<h3 class="tit-02" style="--mg-t: 60px; --m-mg-t: 13.89vw;">BBK 역량모델 개요</h3>
@@ -119,7 +119,7 @@
 							<option>2025 BBK 역량진단 (2025.09.01-2025.09.30)</option>
 						</select>
 					</div>
-					<button type="button" class="btn-type">시작하기</button>
+					<button type="button" class="btn-type" style="--flex-sh: 0;">시작하기</button>
 				</div>
 			</div>
 			<div>
@@ -129,7 +129,7 @@
 							<option>2025 BBK 역량진단 (2025.09.01-2025.09.30)</option>
 						</select>
 					</div>
-					<button type="button" class="btn-type">시작하기</button>
+					<button type="button" class="btn-type" style="--flex-sh: 0;">시작하기</button>
 				</div>
 
 				<h3 class="tit-02" style="--mg-t: 60px; --m-mg-t: 13.89vw;">진단 목적</h3>
@@ -193,7 +193,7 @@
 							<option>2025 BBK 역량진단 (2025.09.01-2025.09.30)</option>
 						</select>
 					</div>
-					<button type="button" class="btn-type">시작하기</button>
+					<button type="button" class="btn-type" style="--flex-sh: 0;">시작하기</button>
 				</div>
 			</div>
 		</div>

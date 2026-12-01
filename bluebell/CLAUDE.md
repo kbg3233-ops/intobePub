@@ -45,6 +45,7 @@
 - 작업이 끝나면 **"확인 링크"** 로 수정한 화면의 localhost 주소를 정리해서 준다. 팝업처럼 버튼으로 여는 화면은 어디서 무엇을 누르는지 함께 적는다. (사용자는 VS Code에서 Ctrl+클릭으로 연다)
 - 사용자가 파일을 직접 수정하기도 한다. 수정 전에 `git diff`로 사용자 변경을 확인하고, 파일을 통째로 다시 쓰기 전에는 반드시 다시 읽는다. 사용자 수정을 덮어쓰지 않는다.
 - 커밋·push는 사용자가 요청할 때 한다. 다른 컴퓨터에서 이어서 작업하므로 보통 push까지.
+- **브랜치는 `publish/course-list` 하나로 통일, push할 때 `main`도 같이 합친다** (사용자 결정 2026-11-20): `publish/course-list`에 커밋 → push → `main`으로 이동해 `git merge --ff-only publish/course-list` → `main` push → 다시 `publish/course-list`로 돌아온다. 두 브랜치가 항상 같은 커밋을 가리키게 유지 (ff가 안 되면 멈추고 사용자에게 알린다)
 - **대화로 정한 것도 기록한다** (사용자 요청 2026-11-02): 작업 내용뿐 아니라 사용자와 나눈 결정·설명·보류 사항을 이 파일(또는 `app/CLAUDE.md`)의 "대화 기록"에 남기고, 커밋할 때 함께 올린다. Claude의 기억은 컴퓨터마다 따로라서 다른 컴퓨터에서는 이 파일만 이어진다.
 - 화면이 예전 모습으로 보이면 사용자에게 **Ctrl+F5**(강력 새로고침)를 안내한다 (css 캐시)
 - 파일은 CRLF 줄바꿈. Git Bash의 `sed -i`로 고치면 LF로 바뀌니 끝나고 CRLF로 되돌린다.
@@ -107,6 +108,11 @@
 - **하단 메뉴 News**: 권한에 따라 My team 대신 News 아이콘·메뉴가 보임 (Figma 컴포넌트 "하단 메뉴 / News" `1801:1289`) → `app/inc/footer.jsp`에 News 메뉴 마크업을 **주석으로** 넣고(My team 바로 아래), 아이콘 `ico_tab_news.svg` + `.tb-news` CSS만 추가. 권한 판단·News 링크 주소는 개발 몫 (링크 `#`)
 - **개발 영역은 건드리지 않기** (사용자 요청): 권한 분기 같은 로직은 만들지 않고 퍼블(마크업·CSS·이미지)만 작업. 경우에 따라 바뀌는 부분은 주석 마크업으로 넘긴다
 
+### 2026-11-20
+
+- **브랜치 통일 + push 때 `main` 같이 합치기** (사용자 결정): 퍼블 저장소 브랜치는 `publish/course-list`로 통일. push할 때마다 `main`에도 합쳐서 같이 push ("작업 방식"에 절차 적음)
+- 이 컴퓨터(C 드라이브)의 운영 폴더 `C:\work\bluebell`은 로컬 전용 브랜치 `publish-splash`(커밋 없음, 운영 `38c60ea1`과 같은 위치)에 있었음. 운영 저장소는 비교용이라 그대로 둠
+
 ### 2026-11-26
 
 - **모바일 앱 퍼블 → GitLab `intobe/project/bluebell-mobile-app` 첫 업로드** (사용자 결정): `http://122.99.198.174/intobe/project/bluebell-mobile-app.git` main에 커밋 `db6fc54`로 push. 이력 없이 **파일만** 올림.
@@ -118,6 +124,23 @@
 
 - **C 드라이브 컴퓨터에 GitLab `bluebell-mobile-app` 받음**: `C:\work\gitlab\bluebell-mobile-app` (커밋 `db6fc54`까지, 작성자 `bg` 설정됨). 퍼블 `bluebell/app`과 내용 같음 (`guide_android.jsp`, `guide_ios.jsp`는 줄바꿈만 다름)
 - 이 컴퓨터의 `C:\work\gitlab`에는 `kmu-advisor`(다른 프로젝트)도 있음. 운영 소스 `C:\work\bluebell`은 이 컴퓨터에 없음
+
+### 2026-12-01
+
+- **또 다른 C 드라이브 컴퓨터**에도 GitLab `bluebell-mobile-app` 받음: `C:\work\gitlab\bluebell-mobile-app` (커밋 `846eb50` 조직도 버튼형 탭까지, 저장소에 작성자 `bg` 설정). 퍼블 `bluebell/app`·공통 파일과 내용 같음. 이 컴퓨터에는 운영 소스 `C:\work\bluebell`, `kmu-advisor` 없음
+- **퍼블 결함 목록 받음** (`Downloads\브루벨퍼블결함`, 기기 6종 × 메인/MY진단/진단결과/Micro-learning/FAQ 스크린샷, 앱 WebView에서 연 **기존 반응형 웹** `page/`). 800dp 태블릿 세로부터 확인 → 768 초과라 PC 화면이 축소돼 글자가 너무 작은 게 핵심
+- **모바일 기준을 1024로 확장 (사용자 결정 "A")**: PC `css/` 전체의 `max-width: 768px`·`720px` → `1024px` (44개 파일, 폰 가로 조건은 그대로), `js/front.js` matchMedia 720 → 1024, Swiper breakpoints 768 → 1025. 검색창 `--max-w: 700px` 9곳에 `--m-max-w: 100%` 추가 (800에서 짧아지던 것. 처음엔 `size.css`에서 `--max-w`를 전부 풀었다가 인기검색어 줄(`--max-w: 100%`)이 넘쳐서 되돌림). `app/`은 안 건드림
+  - 이어서 고친 결함 (같은 날):
+    - 메인 공지/FAQ 링크 `.part-content a` 모바일 `3.33vmin` (14px 고정이라 태블릿에서 작음), 영역 폭 `calc(100vw - 50px)` → `calc(100vw - var(--init-layout-padding) * 2)` (태블릿에서 오른쪽 붙음)
+    - MY진단 역량 진단 절차 원 안 제목 `.bbk-capa-02 .capa-diag .tit-10`: 원 가운데 기준 + 폭 150px(모바일 28vmin) 줄바꿈 (영문 길면 원 테두리 위로 넘침)
+    - MY진단 설명 박스 `.box-type-02-02 [class*="mark-"] > *` keep-all (공통 marker의 break-all로 영문 글자 단위 끊김)
+    - MY진단 원 다이어그램 `.bbk-capa-01 strong`: 모바일 글자 2.22vmin(PC 비율) + 안쪽 여백 (영문이 원 밖으로)
+    - 모바일 탭 `.tab-menu-02`: `width: max-content` → 100% 안 가로 스크롤 + li auto 여백 가운데 정렬 (360에서 영문 탭이 화면을 넓힘)
+    - `bbk01.jsp` 시작하기 버튼 `--flex-sh: 0` (셀렉트에 밀려 글자 넘침), `contents_l.jsp` 제목 개수 앞 공백 제거 + `.tit-01 strong > span` 여백 (운영 "All Content8")
+  - 결함 아님으로 정리: 1280 FAQ 화면 넘침 (스크린샷 자르기 착오), MY진단 표 오른쪽 잘림 (가로 스크롤 영역 + 표가 **이미지**라 세로 글자도 이미지 몫)
+  - 개발·데이터 몫: `&amp;amp;` 이중 변환, "Job Funtional" 오타, 메인 차트 0값 라벨 겹침·기울어짐(Chart.js 설정, 확인 필요)
+  - `contents_l.jsp` 인기검색어 줄 왼쪽 잘림: 위 size.css 수정 때문이었음 → 되돌려서 해결
+  - 운영 반영은 아직 (전달 방법 미정)
 
 ## PC 작업 기록
 

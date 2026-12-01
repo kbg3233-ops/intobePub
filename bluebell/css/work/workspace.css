@@ -42,7 +42,7 @@
 .ws-footer-content { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
 .ws-footer-left { display: flex; align-items: center; gap: 8px; }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.ws-header { position: sticky; top: 0; padding: 2vmin 5vmin; }
 	.ws-header-title { font-size: 5vmin; }
 	.ws-header-actions { gap: 3vmin; }
@@ -62,7 +62,7 @@
 .ws-menu-content { overflow-y: auto; display: flex; flex: 1; }
 .ws-menu-empty { width: 100%; font-size: 14px; color: var(--ws-text-secondary); }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.ws-menu { position: fixed; top: 0; left: -100%; width: 78dvmin; height: 100dvh; z-index: 200; transition: left 0.3s ease; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1); }
 	.ws-menu-header { gap: 4.44vmin; padding: 5.56vmin; }
 	.ws-filter-tabs { border-radius: 1.67vmin; padding: 0.56vmin; }
@@ -79,7 +79,7 @@
 .ws-preview-actions { display: flex; gap: 12px; }
 .ws-preview-content { overflow-y: auto; display: flex; gap: 24px; padding: 24px; flex: 1; width: 100%; }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.ws-preview-header { flex-direction: column; place-items: flex-start; gap: 4.44vmin; padding: 6.67vmin; }
 	.ws-preview-title { gap: 2.22vmin; }
 	.ws-preview-title h2 { font-size: 5.67vmin; }
@@ -97,7 +97,7 @@
 .ws-iframe-label { display: flex; align-items: center; gap: 8px;  background-color: var(--ws-bg-tertiary); border-bottom: 1px solid var(--ws-border-color); padding: 12px 16px; font-size: 14px; font-weight: 500; }
 .ws-iframe { width: 100%; height: 100%; }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.ws-iframe-frame.ws-mobile-frame { flex: 1; border-radius: 0; width: 100%; }
 	.ws-iframe-frame.ws-mobile-frame .ws-iframe-label { display: none; }
 	.ws-iframe-frame.ws-desktop-frame { display: none; }
@@ -112,7 +112,7 @@
 .ws-card-title { font-size: 16px; font-weight: 600; }
 .ws-card-content { padding: 20px; }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.ws-card-title-section { gap: 3.33vmin; }
 	.ws-card-icon { border-radius: 2.22vmin; width: 8.89vmin; height: 8.89vmin; font-size: 4.44vmin; }
 	.ws-card-icon .ws-icon-svg { width: 4.44vmin; height: 4.44vmin; }
@@ -150,7 +150,7 @@
 	--btn-over-ft-c: var(--ws-text-primary);
 }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.btn-type-ws-01 {
 		--btn-ft-s: 3.89vmin;
 		--btn-pd-a: 3.33vmin 5.56vmin;
@@ -178,7 +178,7 @@
 	--chip-ft-c: white;
 }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	[class*="chip-type-ws-01"] {
 		--chip-ft-s: 3.33vmin;
 		--chip-pd-a: 1.11vmin 3.33vmin;
@@ -202,7 +202,7 @@
 		box-shadow: 0 0 0 2px var(--ws-primary-color-alpha);
 	}
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.form-txt-ws-01 {
 		--form-bd-r: 1.67vmin;
 		--form-ft-s: 3.61vmin;
@@ -223,7 +223,7 @@
 .tab-wrap-ws-01 .tab-menu > * { flex: 1; }
 .tab-wrap-ws-01 .tab-menu > * > * { width: 100%; place-content: center; }
 
-@media (max-width: 720px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	.tab-wrap-ws-01 {
 		--tab-btn-bd-r: 1.11vmin;
 		--tab-btn-pd-x: 1.39vmin;

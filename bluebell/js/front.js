@@ -234,7 +234,7 @@ $.fn.swiperInit = function () {
 			spaceBetween: 25,
 			pagination: { el: swiperTG.querySelector("[class*='swiper-pagination']"), clickable: true },
 			breakpoints: {
-				768: { slidesPerView: 2 }
+				1025: { slidesPerView: 2 }
 			}
 		});
 	});
@@ -253,7 +253,7 @@ $.fn.swiperInit = function () {
 				prevEl: swiperTG.querySelector(".swiper-button-prev"),
 			},
 			breakpoints: {
-				768: { slidesPerView: 4, slidesPerGroup: 4 }
+				1025: { slidesPerView: 4, slidesPerGroup: 4 }
 			}
 		});
 	});
@@ -273,7 +273,7 @@ $.fn.swiperInit = function () {
 				prevEl: swiperTG.querySelector(".swiper-button-prev"),
 			},
 			breakpoints: {
-				768: {
+				1025: {
 					slidesPerView: 5,
 					spaceBetween: 28,
 				}
@@ -370,7 +370,7 @@ $.fn.datep = function () {
 function getResponsiveSize(mobilePx, pcPx) {
     // mobilePx: 720px 기준 px값(예: 26), pcPx: PC에서 사용할 px값(예: 18)
     // 휴대폰 가로모드도 모바일로 판정 (CSS 모바일 미디어쿼리와 동일 조건)
-    if (window.matchMedia('(max-width: 720px), (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse)').matches) {
+    if (window.matchMedia('(max-width: 1024px), (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse)').matches) {
         // 720px 기준 px값을 현재 해상도에 맞게 비례 환산 (가로모드는 짧은 변 기준)
         return +(Math.min(window.innerWidth, window.innerHeight) * (mobilePx / 720)).toFixed(2);
     }

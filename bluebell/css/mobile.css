@@ -1,4 +1,4 @@
-@media screen and (max-width:768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	/* Accordion */
 		[class*="aco-type-01"] {
 			--aco-item-gap-a: 3.47vmin;
@@ -725,12 +725,12 @@
 		/* BBK 역량 */
 			.bbk-capa-01 { padding: 0 11.67vmin; font-size: 2.5vmin; }
 			.bbk-capa-01-tit { translate: -50% calc(-50% + 8vmin); font-size: 2.78vmin; }
-			.bbk-capa-01 strong { width: 16.39vmin; height: 16.39vmin; }
+			.bbk-capa-01 strong { width: 16.39vmin; height: 16.39vmin; padding: 0 0.69vmin; font-size: 2.22vmin; } /* PC(원 118px·글자 16px)와 같은 비율 → 영문(Organizational)이 원 밖으로 안 나감 */
 
 			.bbk-capa-02 { gap: 10.83vmin; }
 			.bbk-capa-02 .capa-diag { margin-bottom: 5.83vmin; }
 			.bbk-capa-02 .capa-diag img { width: 67.5vmin; translate: 6.75vmin 0; }
-			.bbk-capa-02 .capa-diag .tit-10 { left: 0; top: 36.11vmin; width: 100%; }
+			.bbk-capa-02 .capa-diag .tit-10 { left: 50%; top: 36.11vmin; width: 28vmin; } /* 원 안쪽 폭 (PC 150px 비율) */
 			.bbk-capa-02 > *:last-child .capa-diag img { width: 56.25vmin; }
 			.bbk-capa-02 .box-type-02-02 { min-height: auto; }
 
@@ -933,9 +933,12 @@
 			display: flex !important;
 			flex-wrap: nowrap !important;
 			scrollbar-width: none !important;
-			width: max-content !important;
-			min-width: 100% !important;
+			width: 100% !important; /* max-content면 ul이 글자만큼 넓어져 화면 밖으로 나감 → 100% 안에서 가로 스크롤 (2026-12-01) */
+			justify-content: flex-start !important; /* center는 넘칠 때 왼쪽이 잘림 → 아래 li auto 여백으로 가운데 정렬 */
 		}
+
+		.tab-menu-02 > li:first-child { margin-left: auto; }
+		.tab-menu-02 > li:last-child { margin-right: auto; }
 
 		.tab-menu-02::-webkit-scrollbar,
 		.team-hist-tab::-webkit-scrollbar,

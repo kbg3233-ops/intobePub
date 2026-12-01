@@ -12,7 +12,7 @@
 	[class*="tab-wrap"].tab-equal [class*="tab-menu"] > * { flex: 1; }
 
 /* 모바일에서 탭 스크롤 가능하도록 flex 오버라이드 */
-@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	[class*="tab-wrap"].tab-equal [class*="tab-menu"],
 	[class*="tab-wrap"].tab-scroll-menu [class*="tab-menu"] {
 		width: max-content !important;

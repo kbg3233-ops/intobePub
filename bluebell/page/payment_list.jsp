@@ -19,7 +19,7 @@
 
 		<form style="--mg-t: 80px; --m-mg-t: 8.33vw;">
 			<div style="--dp: flex; --gap-x: 10px; --m-flex-d: column; --m-gap-y: 1.67vw;">
-				<div style="--dp: flex; --gap-x: 10px; --max-w: 700px; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
+				<div style="--dp: flex; --gap-x: 10px; --max-w: 700px; --m-max-w: 100%; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
 					<div class="sel-type">
 						<select>
 							<option>결재구분</option>

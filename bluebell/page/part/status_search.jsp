@@ -5,7 +5,7 @@
 			<option>전체</option>
 		</select>
 	</div>
-	<div class="form-txt-type-01" style="--max-w: 700px; --form-pd-r: 0;">
+	<div class="form-txt-type-01" style="--max-w: 700px; --m-max-w: 100%; --form-pd-r: 0;">
 		<input type="text" placeholder="키워드로 검색해 보세요.">
 		<div class="pc">
 			<button type="button" class="part-icon"><i class="ic-del-02">지우기</i></button>

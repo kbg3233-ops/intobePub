@@ -83,7 +83,7 @@
 						<i class="ic-plus"></i>
 					</button>
 				</div>
-				<div class="reg-cour-dtl-form" style="--dp: none; --max-w: 700px; --gap-x: 10px; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
+				<div class="reg-cour-dtl-form" style="--dp: none; --max-w: 700px; --m-max-w: 100%; --gap-x: 10px; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
 					<div class="sel-type">
 						<select>
 							<option>RT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q Domestic</option>
@@ -117,7 +117,7 @@
 						<i class="ic-plus"></i>
 					</button>
 				</div>
-				<div class="reg-cour-dtl-form" style="--dp: none; --max-w: 700px; --gap-x: 10px; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
+				<div class="reg-cour-dtl-form" style="--dp: none; --max-w: 700px; --m-max-w: 100%; --gap-x: 10px; --flex-g: 0; --m-dp: grid; --grid-t-col: 2; --m-gap-a: 1.67vw;">
 					<div class="sel-type">
 						<select>
 							<option>RT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q DomesticRT&Q Domestic</option>

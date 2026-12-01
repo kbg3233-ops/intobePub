@@ -57,7 +57,7 @@
 
 		<div style="--mg-t: 60px; --m-mg-t: 8.33vw;">
 			<div style="--dp: flex; --content-x: space-between; --items-y: center;">
-				<h3 class="tit-01">이달의 <strong>추천 콘텐츠 <span style="--ft-c: #999;">57</span></strong></h3>
+				<h3 class="tit-01">이달의 <strong>추천 콘텐츠<span style="--ft-c: #999;">57</span></strong></h3>
 				<div class="pc">
 					<a href="#" class="btn-type-b-lgry btn-type-circle"><i class="ic-plus-02"></i></a>
 				</div>
@@ -255,7 +255,7 @@
 
 		<div style="--mg-t: 60px; --m-mg-t: 8.33vw;">
 			<div style="--dp: flex; --content-x: space-between; --items-y: center;">
-				<h3 class="tit-01">동료들이 <strong>많이 본 콘텐츠 <span style="--ft-c: #999;">57</span></strong></h3>
+				<h3 class="tit-01">동료들이 <strong>많이 본 콘텐츠<span style="--ft-c: #999;">57</span></strong></h3>
 				<div class="pc">
 					<a href="#" class="btn-type-b-lgry btn-type-circle"><i class="ic-plus-02"></i></a>
 				</div>
@@ -453,7 +453,7 @@
 
 		<div style="--mg-t: 60px; --m-mg-t: 8.33vw;">
 			<div style="--dp: flex; --content-x: space-between; --items-y: center;">
-				<h3 class="tit-01">직무 <strong>연관 콘텐츠 <span style="--ft-c: #999;">57</span></strong></h3>
+				<h3 class="tit-01">직무 <strong>연관 콘텐츠<span style="--ft-c: #999;">57</span></strong></h3>
 				<div class="pc">
 					<a href="#" class="btn-type-b-lgry btn-type-circle"><i class="ic-plus-02"></i></a>
 				</div>

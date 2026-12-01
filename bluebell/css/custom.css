@@ -988,7 +988,7 @@
 	.tbl-type-01-03 thead th { height: 53px; padding-block: 0; }
 	.tbl-type-01-03 td { height: 53px; }
 
-	@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+	@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 		.pop-prt .tbl-type-01-03 { table-layout: fixed !important; width: 100% !important; }
 		.pop-prt .tbl-type-01-03 col { width: 30% !important; }
 		.pop-prt .tbl-type-01-03 th { width: 30% !important; word-break: keep-all !important; white-space: normal !important; }
@@ -1115,15 +1115,17 @@
 	/* BBK 역량 */
 		.bbk-capa-01 { position: relative; font-weight: 700; color: var(--mdc); }
 		.bbk-capa-01-tit { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% + 36px); font-size: 20px; color: white; }
-		.bbk-capa-01 strong { position: absolute; display: flex; place-content: center; place-items: center; width: 118px; height: 118px; text-align: center; }
+		.bbk-capa-01 strong { position: absolute; display: flex; place-content: center; place-items: center; width: 118px; height: 118px; padding: 0 4px; text-align: center; } /* padding: 영문이 원 테두리에 닿지 않게 (2026-12-01) */
 
 		.bbk-capa-02 { display: grid; gap: 23px; }
 		.bbk-capa-02 .capa-diag { position: relative; margin-bottom: 36px; text-align: center; }
 		.bbk-capa-02 .capa-diag img { display: inline-block; translate: 30px 0; }
-		.bbk-capa-02 .capa-diag .tit-10 { position: absolute; left: 149px; top: 186px; }
+		.bbk-capa-02 .capa-diag .tit-10 { position: absolute; left: 188px; top: 186px; width: 150px; translate: -50% 0; text-align: center; word-break: keep-all; } /* 원 가운데 기준 + 원 안쪽 폭으로 제한 (영문 길 때 줄바꿈, 2026-12-01) */
 		.bbk-capa-02 > *:last-child .capa-diag img { translate: 0 0; }
 		.bbk-capa-02 .box-type-02-02 { min-height: 227px; }
 		.bbk-capa-02 [class*="mark-cir-04"] strong { white-space: nowrap; }
+		.box-type-02-02 [class*="mark-"] > * { word-break: keep-all; overflow-wrap: break-word; } /* 역량 정의·진단 절차 설명: 공통 break-all 대신 단어 단위 줄바꿈 (2026-12-01) */
+		.tit-01 strong > span { margin-left: 0.25em; } /* 제목 옆 개수 띄우기 (All Content 8) */
 
 /* 팝업 */
 	/* 힌트 */
@@ -1220,6 +1222,9 @@
 	/* 페이지 4: 메인 대시보드 - Competency Diagnosis Result 한줄 처리 */
 		.part-content { white-space: nowrap; }
 		.part-content a { white-space: nowrap; font-size: 14px; }
+		@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+			.part-content a { font-size: 3.33vmin; } /* 모바일·태블릿: 고정 14px 대신 화면 비율 (더보기 .btn-lnk와 같은 크기) */
+		}
 
 	/* 페이지 7: Go 버튼과 화살표 한줄 처리 */
 		.main-bottom .box-type-06 a[class*="btn-type"] { flex-wrap: nowrap !important; gap: 5px; }
@@ -1232,31 +1237,31 @@
 		.box-type-01-02 .ccs-info-item .ccs-value { color: black; font-size: 14px; white-space: nowrap; }
 
 	/* Main Page: Notice/FAQ 영역 - View More 잘림 방지 (모바일) */
-		@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
-			/* 부모 컨테이너 width 제한 - layout-inner 패딩(좌우 25px)을 고려 */
+		@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+			/* 부모 컨테이너 width 제한 - 레이아웃 좌우 여백(--init-layout-padding)만큼 뺌 (기존 50px 고정은 태블릿에서 오른쪽이 붙음, 2026-12-01) */
 			div[style*="--grid-col: 4"]:has(.main-notice-faq) {
-				max-width: calc(100vw - 50px) !important;
-				width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
+				width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				overflow: hidden !important;
 			}
 			.main-notice-faq {
-				max-width: calc(100vw - 50px) !important;
-				width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
+				width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				overflow: hidden !important;
 			}
 			.main-notice-faq > li {
-				max-width: calc(100vw - 50px) !important;
-				width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
+				width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				overflow: hidden !important;
 			}
 			.main-notice-faq .part-content {
-				max-width: calc(100vw - 50px) !important;
-				width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
+				width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				overflow: hidden !important;
 			}
 			.main-notice-faq .part-content > div {
-				max-width: calc(100vw - 50px) !important;
-				width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
+				width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				flex-wrap: nowrap !important;
 				overflow: hidden !important;
 				gap: 10px !important;
@@ -1280,7 +1285,7 @@
 			.box-type-05 {
 				padding-left: 15px !important;
 				padding-right: 15px !important;
-				max-width: calc(100vw - 50px) !important;
+				max-width: calc(100vw - var(--init-layout-padding) * 2) !important;
 				box-sizing: border-box !important;
 			}
 			.main-learning-stat {

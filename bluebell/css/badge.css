@@ -64,7 +64,7 @@
 .badge-type-06:before,
 .badge-type-06:after { bottom: 98px; }
 
-@media screen and (max-width: 768px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	[class*="badge-type"] {
 		--badge-scale: 0.571;
 
