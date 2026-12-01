@@ -149,6 +149,10 @@
   - **360 폰(P1) 결함**: MY진단 화면 밀림·원 글자·글자 끊김은 위에서 이미 고침. 새로 고친 것 (메인):
     - 학습현황 숫자 줄: 2칸 배치에서 홀수 마지막 항목 한 줄 전체 (`mobile.css` `.main-learning-stat > *:last-child:nth-child(odd)`) → 영문 "Competency Diagnosis Result" 잘림·숫자 안 보임 해결
     - 차트(`main.jsp`): x축 라벨 기울이지 않음(`maxRotation: 0`), 이웃 라벨이 겹치면 글자를 칸에 맞게 줄임(최소 8px, 한글은 원래 크기), 모바일은 띄어쓰기로 줄바꿈("Job / Functional"), 0값 숫자 라벨 숨김
+  - **412 폰(P2) 결함**: 나머지는 위에서 이미 고침. 새로 찾은 것 = MY진단 영문에서 섹션 제목·내용이 왼쪽 끝에 붙음 (360에서는 화면 밀림의 또 다른 원인)
+    - 원인: **영문 전용 `css/en.css`** 모바일 구간의 "1. diagIntro.do 탭 가운데 정렬" 규칙이 `.layout-inner:has(> .tab-wrap > .tab-menu-02)`를 세로 flex 가운데 정렬로 바꿈 → 삭제
+    - 같은 파일의 탭 규칙 "Diagnosis 두 탭 반반 + 말줄임"(글자 잘림)과 "3. eduSys" 중 `button` 부분(13px·넘쳐도 표시)도 삭제 → 탭은 `mobile.css` `.tab-menu-02`(글자 폭·가운데·넘치면 가로 스크롤)로 통일. 영문 360·412에서는 두 번째 탭이 옆으로 밀어서 보임
+    - 확인 방법: 퍼블 페이지는 `en.css`를 안 불러서(`global_header_e.jsp`는 viewport 1240이라 안 씀) 테스트 때 `bbk01.jsp` 복사본 끝에 `<link en.css>`를 붙여 확인함. 운영 영문 화면은 `en.css`를 불러오는 것으로 보임 (운영 화면과 똑같이 재현됨)
   - 운영 반영은 아직 (전달 방법 미정)
 
 ## PC 작업 기록

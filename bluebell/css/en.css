@@ -497,26 +497,7 @@ img.en { display: inline-block !important; }
         overflow-x: hidden !important;
     }
 
-    /* Diagnosis 페이지 - 탭 메뉴 두 탭 화면에 모두 표시 */
-    .tab-wrap .tab-menu-02 {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-    .tab-wrap .tab-menu-02 li {
-        flex: 1 1 50% !important;
-        min-width: 0 !important;
-    }
-    .tab-wrap .tab-menu-02 li button {
-        white-space: nowrap !important;
-        padding: 10px 8px !important;
-        font-size: 12px !important;
-        width: 100% !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-    }
+    /* Diagnosis 페이지 - 탭 메뉴 두 탭 반반 + 말줄임: 삭제 (2026-12-01) - 영문 탭 글자가 잘림. mobile.css .tab-menu-02(글자 폭, 가운데, 넘치면 가로 스크롤)로 처리 */
 
     /* Search/Apply 페이지 - swiper pagination 오버플로우 숨김 */
     .swiper-type-01 .swiper-pagination-01 {
@@ -701,23 +682,7 @@ img.en { display: inline-block !important; }
         white-space: nowrap !important;
     }
 
-    /* 1. diagIntro.do - 상단 탭 버튼 가운데 정렬 */
-    .layout-inner:has(> .tab-wrap > .tab-menu-02) {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-    }
-    .layout-inner > .tab-wrap:has(.tab-menu-02) {
-        width: auto !important;
-    }
-    .tab-wrap ul.tab-menu-02 {
-        display: flex !important;
-        justify-content: center !important;
-        width: auto !important;
-    }
-    .tab-wrap ul.tab-menu-02 > li {
-        flex: none !important;
-    }
+    /* 1. diagIntro.do - 상단 탭 버튼 가운데 정렬: 삭제 (2026-12-01) - .layout-inner를 세로 가운데 정렬로 바꿔 페이지 전체 좌우 여백이 사라지고 360에서 화면이 밀림. 탭 가운데 정렬·가로 스크롤은 mobile.css .tab-menu-02에서 처리 */
 
     /* 2. applyL.do - Best 스와이퍼 페이지네이션 수정 */
     /* 너무 많은 bullet이 있을 때 숨김 처리 */
@@ -727,7 +692,6 @@ img.en { display: inline-block !important; }
     /* 또는 5개 이하일 때만 표시하려면 JS로 처리 필요 */
 
     /* 3. eduSys.do - In-house Training 라벨 오버플로우 방지 */
-    .tab-wrap ul.tab-menu-02 > li button,
     .tab-wrap ul.tab-menu-02 > li a {
         white-space: nowrap !important;
         overflow: visible !important;
