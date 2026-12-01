@@ -184,6 +184,12 @@ Figma "최종" 페이지의 `4. 설치 가이드` 섹션(`1792:790`): Android 10
 - 본문 기본 글자 크기(`--init-font-size`) 16px로 임시 설정
 - 메인 공지 제목은 말줄임 확인용 임의 문구
 - 알림 시안 "전체 7"인데 목록은 6개 (시안 그대로)
+- **영문 점검 (2026-12-01, 사용자 요청)**: 페이지·inc를 임시 폴더에 복사해 UI 문구를 운영 영문 표현으로 바꾸고 375 폭에서 확인 (임시 폴더는 지움). 찾은 3곳 **고침** (국문 화면은 그대로인 것 확인)
+  - 메인 진행현황 `.main-progress li`: `nowrap`이라 "Competency Diagnosis Result"가 카드 밖으로 나가고 숫자가 안 보임 → li `nowrap` 빼고 `gap 8`, `span` keep-all 줄바꿈, `strong` 줄어들지 않게 (`css/custom.css`)
+  - 인재역량관리 상세 `.talent-stat > div`: 라벨·값이 붙음("Training Hours168시간") → `gap 8` (`css/custom.css`)
+  - 공통 `.lnk-info` (앱 설치 안내): 두 줄이 되면 아이콘과 글자가 떨어짐 → 아이콘을 첫 줄 옆에 (`place-items: flex-start`, 아이콘 `margin-top 2`, `text-align: left`) (`css/ui.css`)
+  - 문제 없음: 하단 탭바, 서브 헤더 탭(가로 스크롤), 버튼형 탭 `.tab-btn`(가로 스크롤), 차트(원래 가로 스크롤), 교육과정 조회, 로그인, 알림 팝업("Notification Language" 두 줄은 괜찮음)
+- 태블릿: 1. PC 반응형의 모바일 기준을 1024로 올렸지만(`bluebell/CLAUDE.md` 2026-12-01) app은 자체 `--px`(최대 480) 방식이라 화면 변화 없음. app이 불러오는 PC `root.css`·`style.css` 모바일 값은 app `root.css`가 덮어씀 (800·1280 캡처로 확인)
 
 ### 3. 조직도 — 완료 (2026-11-02)
 

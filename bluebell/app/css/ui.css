@@ -188,5 +188,5 @@
 	.h-scroll > * { flex-shrink: 0; width: calc(215.33 * var(--px)); }
 
 /* 안내 링크 (info 아이콘 + 밑줄) */
-	.lnk-info { display: inline-flex; place-items: center; gap: calc(4 * var(--px)); border-bottom: 1px solid var(--brand-grey); font-size: calc(12 * var(--px)); line-height: calc(16 * var(--px)); color: var(--text-secondary); }
-	.lnk-info img { width: calc(12 * var(--px)); height: calc(12 * var(--px)); }
+	.lnk-info { display: inline-flex; place-items: flex-start; gap: calc(4 * var(--px)); border-bottom: 1px solid var(--brand-grey); font-size: calc(12 * var(--px)); line-height: calc(16 * var(--px)); color: var(--text-secondary); text-align: left; } /* 두 줄이 되어도 아이콘이 첫 줄 옆에 붙게 (영문, 2026-12-01) */
+	.lnk-info img { flex-shrink: 0; width: calc(12 * var(--px)); height: calc(12 * var(--px)); margin-top: calc(2 * var(--px)); }

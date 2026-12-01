@@ -130,6 +130,13 @@
 - **또 다른 C 드라이브 컴퓨터**에도 GitLab `bluebell-mobile-app` 받음: `C:\work\gitlab\bluebell-mobile-app` (커밋 `846eb50` 조직도 버튼형 탭까지, 저장소에 작성자 `bg` 설정). 퍼블 `bluebell/app`·공통 파일과 내용 같음. 이 컴퓨터에는 운영 소스 `C:\work\bluebell`, `kmu-advisor` 없음
 - **퍼블 결함 목록 받음** (`Downloads\브루벨퍼블결함`, 기기 6종 × 메인/MY진단/진단결과/Micro-learning/FAQ 스크린샷, 앱 WebView에서 연 **기존 반응형 웹** `page/`). 800dp 태블릿 세로부터 확인 → 768 초과라 PC 화면이 축소돼 글자가 너무 작은 게 핵심
 - **모바일 기준을 1024로 확장 (사용자 결정 "A")**: PC `css/` 전체의 `max-width: 768px`·`720px` → `1024px` (44개 파일, 폰 가로 조건은 그대로), `js/front.js` matchMedia 720 → 1024, Swiper breakpoints 768 → 1025. 검색창 `--max-w: 700px` 9곳에 `--m-max-w: 100%` 추가 (800에서 짧아지던 것. 처음엔 `size.css`에서 `--max-w`를 전부 풀었다가 인기검색어 줄(`--max-w: 100%`)이 넘쳐서 되돌림). `app/`은 안 건드림
+  - **원복 방법** (태블릿에 PC 화면을 다시 보여 달라는 요청이 오면, 사용자 확인 2026-12-01): 미디어쿼리 **첫 조건만** 되돌리고 폰 가로 조건 `and (max-width: 1024px) and (hover: none)…`은 그대로 둔다
+    - 원래 768이던 파일 (38개): `badge.css`, `custom.css`, `en.css`, `layout.css`, `mobile.css`, `root.css`, `style/` 12개 전부, `ui/` 중 `accordion-mobile`, `box-mobile`, `button-mobile`, `chip-mobile`, `device`, `ellipsis-mobile`, `form-combo-mobile`, `form-picker-mobile`, `form-selector-mobile`, `form-text-mobile`, `form-textarea-mobile`, `graph`, `layout-mobile`, `marker-mobile`, `popover-mobile`, `popup-mobile`, `swiper`, `tabs-default`, `tabs-mobile`, `thumb-mobile`
+    - 원래 720이던 파일 (6개): `ui/form/form-mobile.css`, `ui/no.css`, `ui/scroll.css`, `ui/toast.css`, `ui/tooltip.css`, `work/workspace.css`
+    - 바꿀 패턴: `(max-width: 1024px), screen and (orientation` / `(max-width: 1024px), (orientation`의 **앞쪽 1024만** → 768(또는 720). 12-01 이후 `custom.css`·`mobile.css`에 새로 넣은 모바일 블록도 같은 패턴이라 함께 768로
+    - `js/front.js`: `getResponsiveSize`의 matchMedia 앞쪽 1024 → 720, Swiper `1025:` 3곳 → `768:`. `page/main.jsp` 차트 `window.innerWidth <= 1024` → 768
+    - 기준과 무관해서 그대로 둬도 되는 것: 검색창 `--m-max-w`, 헤더 메뉴·배지, MY진단 원·줄바꿈, en.css 탭 정리, 학습현황·차트 수정
+    - 참고 커밋: 기준 변경은 `4015080` (다른 결함 수정과 같이 들어 있어서 커밋째 revert하면 안 됨)
   - 이어서 고친 결함 (같은 날):
     - 메인 공지/FAQ 링크 `.part-content a` 모바일 `3.33vmin` (14px 고정이라 태블릿에서 작음), 영역 폭 `calc(100vw - 50px)` → `calc(100vw - var(--init-layout-padding) * 2)` (태블릿에서 오른쪽 붙음)
     - MY진단 역량 진단 절차 원 안 제목 `.bbk-capa-02 .capa-diag .tit-10`: 원 가운데 기준 + 폭 150px(모바일 28vmin) 줄바꿈 (영문 길면 원 테두리 위로 넘침)

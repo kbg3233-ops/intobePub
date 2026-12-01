@@ -40,9 +40,9 @@
 
 	.main-progress { display: flex; gap: calc(40 * var(--px)); }
 	.main-progress ul { display: flex; flex-direction: column; gap: calc(12 * var(--px)); flex: 1; min-width: 0; }
-	.main-progress li { display: flex; place-items: center; place-content: space-between; font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); white-space: nowrap; }
-	.main-progress li span { font-weight: 300; color: var(--text-primary); }
-	.main-progress li strong { font-weight: 600; color: var(--brand-dark); }
+	.main-progress li { display: flex; place-items: center; place-content: space-between; gap: calc(8 * var(--px)); font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); }
+	.main-progress li span { min-width: 0; font-weight: 300; color: var(--text-primary); word-break: keep-all; } /* 영문이 길면 줄바꿈 (Competency Diagnosis Result, 2026-12-01) */
+	.main-progress li strong { flex-shrink: 0; font-weight: 600; color: var(--brand-dark); }
 
 	.main-board { display: flex; flex-direction: column; gap: calc(10 * var(--px)); padding-block: calc(10 * var(--px)); }
 	.main-board li { display: flex; place-items: center; gap: calc(16 * var(--px)); font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); color: var(--text-primary); }
@@ -210,7 +210,7 @@
 	.talent-info .info-list { padding: calc(20 * var(--px)); }
 
 	.talent-stat { display: flex; gap: calc(8 * var(--px)); background: none !important; }
-	.talent-stat > div { display: flex; place-items: center; place-content: space-between; flex: 1; min-width: 0; padding: calc(14 * var(--px)) calc(20 * var(--px)); border-radius: calc(4 * var(--px)); background: white; font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); white-space: nowrap; }
+	.talent-stat > div { display: flex; place-items: center; place-content: space-between; gap: calc(8 * var(--px)); flex: 1; min-width: 0; padding: calc(14 * var(--px)) calc(20 * var(--px)); border-radius: calc(4 * var(--px)); background: white; font-size: calc(14 * var(--px)); line-height: calc(20 * var(--px)); white-space: nowrap; }
 	.talent-stat dt { font-weight: 300; color: var(--text-secondary); }
 	.talent-stat dd { font-weight: 500; color: var(--primary-default); }
 
