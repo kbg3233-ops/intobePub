@@ -1069,3 +1069,54 @@
 @media screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
 	[class*="brd-lst-01"] { grid-template-columns: repeat(4, 41.22vmin); }
 }
+
+/* 2026-12-03 웹 테스트 결함 (개발서버 캡처 PPT 04~11, 모바일 360·412)
+   개발 화면 구조는 운영 소스(WEB-INF/views)에서 확인. 화면별 파일은 각 주석에 */
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+	/* 09 교육평가·08 교육제도 공통 줄바꿈: 한글은 단어(어절) 단위, 아주 긴 영단어만 끊기
+	   - custom.css .part-content { white-space: nowrap } (메인용)이 서브 화면 목록까지 한 줄로 만들어 화면 밖으로 넘침
+	   - 공통 marker [class*="mark-"] > * { word-break: break-all }이 글자 단위로 끊음 ("측정/합니다") */
+		.sub-contents [class*="mark-"] .part-content { white-space: normal; }
+		.sub-contents [class*="mark-"] > * { word-break: keep-all; overflow-wrap: anywhere; }
+		.sub-contents .box-type-02-01 { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+
+	/* 08 교육제도 (edu/system/eduSys*.jsp): Store/Office 배지가 줄어들어 글자가 세로로 쌓임 → 배지는 글자 폭 그대로, 본문은 옆에서 줄바꿈 (첫 줄에 맞춤) */
+		.sub-contents li:has(> [class*="chip-type"]:first-child) { align-items: flex-start; }
+		.sub-contents li > [class*="chip-type"]:first-child { flex-shrink: 0; white-space: nowrap; }
+
+	/* 07 나의 대시보드 (study/cos/roadmapL.jsp) 등 tab-menu-01: width max-content면 ul이 화면보다 넓어져 가로 스크롤이 안 됨
+	   → 100% 안에서 가로 스크롤 (12/1 tab-menu-02와 같은 방식) */
+		[class*="tab-wrap"] .tab-menu-01,
+		[class*="tab-wrap"] [class*="tab-menu-01"],
+		[class*="tab-wrap"] [class*="tab-menu02"],
+		[class*="tab-wrap"].tab-equal [class*="tab-menu"],
+		[class*="tab-wrap"].tab-scroll-menu [class*="tab-menu"] { width: 100% !important; }
+
+	/* 04 설문 (study/cos/paperL.jsp)·11 결재내역 (approval/approvalL.jsp): custom.css 영문 대응 규칙의 버튼 칸 고정 폭 170px + 왼쪽 여백 20px 때문에
+	   카드가 화면 밖으로 넘치고 왼쪽 글자 칸이 좁아짐 → 모바일은 마크업의 --m-w 폭 (설문 100%, 결재하기 auto = 글자 폭) */
+		li.box-type-01 { column-gap: 2.78vmin; word-break: keep-all; overflow-wrap: anywhere; }
+		li.box-type-01 > div:last-child { margin-left: 0; }
+		li.box-type-01 > div:last-child > div:last-child,
+		.sub-contents .box-type-01 > ul > li > div:last-child > div:last-child { --w: auto !important; min-width: 0 !important; width: var(--m-w, auto) !important; }
+		.sub-contents .box-type-01 [class*="btn-type-b"] { min-width: 0 !important; width: 100% !important; }
+
+	/* 11 결재내역: 탭과 검색 영역 사이 빈 공간 (마크업 --m-mg-t: 18.33vmin) → 아래 목록 간격과 같은 8.33vmin */
+		#searchForm:has(#searchAprvLoc) > div:first-child { --m-mg-t: 8.33vmin !important; }
+
+	/* 10 과정 상세이력 (study/cos/courseL.jsp) 등 목록 제목: 공통 ellipsis의 break-all로 영단어 중간 끊김 ("Wo/rking") → 단어 단위 (줄 수·말줄임은 그대로) */
+		.sub-contents [class*="ellipsis"] { word-break: keep-all; overflow-wrap: anywhere; }
+
+	/* 05 마이팀 조회 카드 (approval/hist/eduHistoryL.jsp #m-historyBody, 화면 안 <style>): 라벨 칸 폭 고정 + 값 묶음 줄바꿈
+	   ("0KRW" 화면 밖, 라벨 2줄일 때 들여쓰기 어긋남) */
+		#m-historyBody .info-row { align-items: baseline; gap: 2.22vmin; }
+		#m-historyBody .info-row > .label { flex: 0 0 22.22vmin; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+		#m-historyBody .info-row > :not(.label) { flex: 1; min-width: 0; }
+		#m-historyBody .stats { flex-wrap: wrap; gap: 1.11vmin 2.22vmin; }
+		#m-historyBody .stat-label,
+		#m-historyBody .stat-value { white-space: nowrap; }
+
+	/* 06 인재역량관리 상세 (approval/talent/talentDetailF.jsp, 운영 custom.css .talent-*) */
+		.talent-detail .talent-profile > div { min-width: 0; }
+		.talent-detail .talent-profile .name { word-break: keep-all; overflow-wrap: anywhere; } /* break-all → 단어 단위 ("Ste/wart") */
+		.talent-detail .talent-stat > div { flex-direction: column; justify-content: center; align-items: center; gap: 1.11vmin; padding-inline: 2.78vmin; white-space: normal; text-align: center; } /* 교육시간·이력 값이 칸 밖으로 → 라벨 위·값 아래 가운데 */
+}

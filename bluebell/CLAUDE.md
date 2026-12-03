@@ -162,6 +162,27 @@
     - 확인 방법: 퍼블 페이지는 `en.css`를 안 불러서(`global_header_e.jsp`는 viewport 1240이라 안 씀) 테스트 때 `bbk01.jsp` 복사본 끝에 `<link en.css>`를 붙여 확인함. 운영 영문 화면은 `en.css`를 불러오는 것으로 보임 (운영 화면과 똑같이 재현됨)
   - 운영 반영은 아직 (전달 방법 미정)
 
+### 2026-12-03
+
+- **웹 테스트 결함 캡처 받음** (`Downloads\Bluebell Edu_웹 테스트 결함 캡처_20261203.pptx`, 개발서버 12/03 재확인, 12건). 슬라이드에 담당 표시: 퍼블 8건(04~11, 모바일웹), 웹 4건(01~03 PC 인재역량관리 코드값 번역·라벨·역량정보 탭, 12 부서 조직도 직원 클릭 시 PC 상세) + 10번 오타 "Job Funtional"(웹)
+- **퍼블 8건 수정 (사용자 "2" = 8건 다)**: 퍼블 파일과 개발 화면 구조가 다른 화면이 많아서, 이 컴퓨터에 운영 소스를 받아(`C:\work\bluebell`, `git clone --depth 1`, 커밋 `5db93cc1`, **비교용**) 개발 JSP 구조를 보고 고침
+  - `css/mobile.css` 맨 끝 "2026-12-03 웹 테스트 결함" 모바일 블록 (화면별 개발 파일은 주석에)
+    - 09 교육평가(`edu/eva/eduEva.jsp`)·08 교육제도: `.sub-contents [class*="mark-"]` 안 `.part-content` nowrap 해제(custom.css 메인용 규칙이 서브까지 걸림) + marker `break-all` → `keep-all` + `overflow-wrap: anywhere`, `.box-type-02-01` 줄바꿈
+    - 08 교육제도(`edu/system/eduSys*.jsp`): 줄 맨 앞 `chip-type` 배지 `flex-shrink: 0`·nowrap, 줄은 위 정렬
+    - 07 나의 대시보드(`study/cos/roadmapL.jsp`) 등 `tab-menu-01`: `width: max-content` → 100% (12/1 `tab-menu-02`와 같은 이유·방식)
+    - 04 설문(`study/cos/paperL.jsp`)·11 결재내역(`approval/approvalL.jsp`): custom.css 영문 대응 "버튼 칸 170px·왼쪽 20px" 규칙을 모바일에서 풀고 마크업 `--m-w` 폭으로 (설문 100%, 결재하기 글자 폭). 카드 안 글자 keep-all
+    - 11 결재내역: 탭~검색 사이 `--m-mg-t: 18.33vmin` → 8.33vmin (`#searchForm:has(#searchAprvLoc)`로 덮어씀. 개발 마크업을 고치면 이 줄은 지워도 됨)
+    - 10 과정 상세이력(`study/cos/courseL.jsp`) 등: `.sub-contents [class*="ellipsis"]` break-all → keep-all (줄 수·말줄임 그대로)
+    - 05 마이팀 조회(`approval/hist/eduHistoryL.jsp` `#m-historyBody`, 스타일은 개발 화면 안 `<style>`): 라벨 칸 22.22vmin 고정 + 값 묶음 줄바꿈
+    - 06 인재역량관리 상세(`approval/talent/talentDetailF.jsp`, 운영 custom.css `.talent-*`): 이름 keep-all, 교육시간·이력 칸 라벨 위·값 아래 가운데
+  - `css/en.css` 맨 끝 모바일 블록 (04 설문 영문): "Page 17" 버튼 칸 `min-width: 180px` 해제, 카드 안 `mark-v-bar-01` 한 줄·가로 스크롤 해제, 과정 카드 Enter 칸 `width: auto` → `--m-w` (국문과 같게 가로 꽉 참)
+  - **눈에 띄게 바뀌는 것**: 과정 목록류(courseL 등) 모바일 Enter·입장하기 버튼이 170px → 가로 꽉 참 (마크업 원래 값 `--m-w: 100%`), 결재하기 버튼은 글자 폭
+  - **개발 몫으로 남긴 것**: 06 이름이 두 번 나옴(`userNameKo`와 `userNameEn`이 같은 데이터), 06 위쪽 제목 중복(sub-top + `.talent-mhead`), 영문 모드 코드값 국문(재직 등)
+  - 확인: 개발 마크업을 옮긴 테스트 페이지 `bluebell/_test1203/`(수정 전 `?before=1`은 HEAD의 mobile.css·en.css 복사본) → 360 수정 전·후, 412 캡처 비교. 퍼블 원래 화면(studyAppraisal, studySystem, status_list05, payment_list, status_list01)도 360 회귀 확인. 반대 언어(04·05·06·10 국문, 07·09·11 영문)도 확인 → 국문·영문 모두 정상. 사용자 확인 후 테스트 폴더 삭제
+  - 07 탭 가로 스크롤은 PC 마우스로는 안 밀려 보임 (휠은 세로, 스크롤바 숨김) → Shift+휠 또는 F12 기기 모드 + 새로고침으로 확인 (사용자에게 안내함)
+  - app은 PC `mobile.css`·`en.css`를 안 불러서 영향 없음 → GitLab `bluebell-mobile-app`은 안 올림
+  - 퍼블 `status_list01.jsp` 첫 카드 썸네일 270px 고정으로 360에서 넘침은 퍼블 샘플 마크업 문제(개발 courseL은 `--m-thumb-w` 있음) — 이번엔 안 고침
+
 ## PC 작업 기록
 
 ### 2026-10-30 알림 드롭다운 · 헤더 메뉴
