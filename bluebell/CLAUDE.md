@@ -69,7 +69,8 @@
 - [ ] `page/login.jsp` placeholder가 `비밀번호를 입력하세요!`로 되어 있음 (10/27·10/29 "test" 커밋에서 바뀐 것으로 보임) → 되돌릴지 사용자 확인
 - [ ] 개발자에게 전달: 선임 커밋 `c8bd243`(2025-12-12) 중 운영에 빠진 것 — 탭 버튼 좌우 여백 `--tab-btn-pd-x: 20px`(운영 0), PC My 학습현황 `.main-learning-stat` 글자 15px·자간 -1px
 - [ ] PC `li.read` 파란 글씨, 모바일 알림(`m-alarm.jsp`) 미적용, PC 전체 Pretendard 전환 여부 (아래 PC 작업 기록 참고)
-- [ ] **12-07 수정요청 남은 것** (아래 2026-12-08 대화 기록): 5번 자격증 등록 팝업(제목 칸 줄이고 입력칸 넓히기), 6번 영문 정규과정 오른쪽 빈 칸 → 둘 다 **운영 소스 필요** (회사 컴퓨터 또는 `C:\work\bluebell` 받은 뒤). 개발자 전달 메시지 정리
+- [x] 12-07 수정요청 퍼블 몫(1·5·6·9) 완료 (2026-12-08, 아래 대화 기록)
+- [ ] **개발자에게 전달**: 12-07 수정요청 결과 메시지 (12-08 사용자에게 초안 줌) — 12-03·12-08 `mobile.css`·`en.css` 반영, 1번 `.tab-btn` 적용, 9번 버전 값, 타이틀 안 나옴 확인, 2·3·4·7·8번
 
 ## 대화 기록 (결정·설명·보류)
 
@@ -198,6 +199,14 @@
   - 퍼블 전체 메뉴의 로그아웃이 글자로만 보이는 건 원래 그럼 (`btn-lgry` 스타일이 퍼블 css에 없음, 개발 화면은 회색 버튼)
   - 앱 파일 변경 → GitLab `bluebell-mobile-app`에도 반영
 - 헤드리스 크롬 캡처 때 `--user-data-dir`를 재사용하면 예전 css가 캐시로 찍힘 → 새 폴더로 찍기
+- **운영 소스 받음 (이 C 드라이브 컴퓨터)**: `C:\work\bluebell` (`git clone --depth 1`, 운영 커밋 `12972ae` 2026-12-07, 비교용). 이 컴퓨터에서 GitLab 접속 됨. **운영 `resources/css/mobile.css`에 12-03 수정이 아직 없음** → 1번 스와이프 안 되는 이유
+- **5번 자격증 등록 팝업** (`spec/popup/certPop.jsp`, 같은 표 `langPop.jsp`): 원인은 `mobile.css` 762줄 `[style*="--w"] { width: var(--m-w, 100%) !important }`(11-02 운영 동기화로 들어온 개발 규칙)이 표 첫 칸 `col`(`--w: 140px`)까지 100%로 만듦. 로그인 팝업 3개는 col에 `--m-w: 20vmin`이 있어서 괜찮음
+  - `mobile.css` 맨 끝 "2026-12-07 수정요청" 블록: `.pop-type-01 .tbl-type-04` 첫 col(`--m-w` 없을 때) 24vmin, 입력칸 100%, th 줄바꿈 허용(영문 "Certificate Name" 두 줄)
+- **6번 영문 정규과정** (`info/app/applyI.jsp`): 영문은 `en.css`를 추가로 불러옴. `en.css` 모바일 `.sub-contents .box-type-01-02` 폭 `calc(100vw - 80px)` → `auto`/최대 100% (오른쪽 빈 칸 50px 원인)
+  - 영문 화면 좌우 여백 `.sub-contents .layout-inner` 15px → `var(--init-layout-padding)` (국문과 같게, **사용자 결정 "맞춰주고"**). 영문 화면 전체에 걸림
+  - 회귀 확인: 퍼블 12개 화면(bbk01·02·03·05, contents_l, main, payment_list, regcourse, status_list01·05, studyAppraisal, studySystem)에 en.css 붙여 360 폭 → 수정 전후 결과 같음 (페이지 넘침 없음, 가로 스크롤 영역만 넓음)
+  - `box-type-01-02`는 영문 `eduEva`, `eduSys`, `applyF`에도 쓰임 (따로 캡처 안 함)
+- 확인용 테스트 폴더 `bluebell/_test1208/`(개발 마크업 재현) 사용 후 삭제
 
 ## PC 작업 기록
 

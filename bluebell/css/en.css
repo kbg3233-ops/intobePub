@@ -424,8 +424,8 @@ img.en { display: inline-block !important; }
         max-width: 100vw !important;
         overflow-x: hidden !important;
         overflow-x: clip !important;
-        padding-left: 15px !important;
-        padding-right: 15px !important;
+        padding-left: var(--init-layout-padding) !important; /* 2026-12-07 수정요청 6: 15px → 국문과 같은 좌우 여백 */
+        padding-right: var(--init-layout-padding) !important;
         box-sizing: border-box !important;
     }
 
@@ -450,8 +450,8 @@ img.en { display: inline-block !important; }
 
     /* box-type-01-02 박스가 화면을 벗어나지 않도록 */
     .sub-contents .box-type-01-02 {
-        max-width: calc(100vw - 80px) !important;
-        width: calc(100vw - 80px) !important;
+        max-width: 100% !important; /* 2026-12-07 수정요청 6: calc(100vw - 80px)면 좌우 여백(15+15)보다 50px 좁아져 오른쪽 빈 칸 (정규과정 info/app/applyI.jsp) */
+        width: auto !important;
         box-sizing: border-box !important;
         overflow-x: hidden !important;
         padding: 15px !important;

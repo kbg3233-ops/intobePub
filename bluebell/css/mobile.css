@@ -1120,3 +1120,12 @@
 		.talent-detail .talent-profile .name { word-break: keep-all; overflow-wrap: anywhere; } /* break-all → 단어 단위 ("Ste/wart") */
 		.talent-detail .talent-stat > div { flex-direction: column; justify-content: center; align-items: center; gap: 1.11vmin; padding-inline: 2.78vmin; white-space: normal; text-align: center; } /* 교육시간·이력 값이 칸 밖으로 → 라벨 위·값 아래 가운데 */
 }
+
+/* 2026-12-07 수정요청 (모바일) */
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+	/* 5 자격증·어학 등록 팝업 (spec/popup/certPop.jsp, langPop.jsp): 위 [style*="--w"] 100% 규칙에 표 첫 칸 col도 걸려 제목 칸이 반 이상 차지
+	   → 제목 칸 24vmin, 입력칸 가로 꽉 참. 로그인 팝업처럼 col에 --m-w가 있으면 그 값 그대로 */
+		.pop-type-01 .tbl-type-04 col:first-child:not([style*="--m-w"]) { width: 24vmin !important; }
+		.pop-type-01 .tbl-type-04 tbody th { white-space: normal !important; min-width: 0 !important; word-break: keep-all; } /* 영문 제목은 줄바꿈 */
+		.pop-type-01 .tbl-type-04 td [class*="form-txt"] input { width: 100%; }
+}
