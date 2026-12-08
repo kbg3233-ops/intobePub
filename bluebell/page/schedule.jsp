@@ -15,6 +15,7 @@
 			<ul class="tab-menu-01">
 				<li><a href="#">나의 교육체계</a></li>
 				<li class="active"><a href="#">학습캘린더</a></li>
+				<li><a href="#">나의 정보</a></li>
 			</ul>
 		</div>
 		<div style="--mg-t: 80px; --pos: relative; --m-mg-t: 5.56vw;">

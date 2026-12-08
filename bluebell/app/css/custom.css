@@ -142,6 +142,7 @@
 
 	.login-util { display: flex; place-items: center; place-content: space-between; margin-top: calc(16 * var(--px)); }
 	.login-note { margin-top: calc(24 * var(--px)); font-size: calc(12 * var(--px)); line-height: calc(16 * var(--px)); text-align: center; color: var(--text-secondary); }
+	.login .app-ver { margin-top: auto; padding-top: calc(24 * var(--px)); font-size: calc(12 * var(--px)); line-height: calc(16 * var(--px)); text-align: center; color: var(--text-tertiary); } /* 앱 버전: 화면 맨 아래 (수정요청 1207 9번) */
 
 /* 교육과정 - 정규과정 조회/신청 */
 	body:has(.regcourse) { background-color: var(--bg-page); } /* 최대 폭 바깥 영역까지 배경색 */

@@ -110,7 +110,7 @@ app/
 |---|---|---|
 | splash | `page/splash.jsp` | 배경 #f5f7fa 바깥까지 |
 | 앱 설치 안내 | `page/install.jsp` | Android / iPhone 카드 |
-| 로그인 (2026-11-03) | `page/login.jsp` | Figma 최종에 없음 → PC `bluebell/page/login.jsp` 내용 + 가이드 기준. 바탕 #f5f7fa(splash와 같음), 위 로고, Login 오른쪽 끝 언어 아이콘, 체크는 **자동 로그인**(Figma 이전시안 설치 안내 그림 기준). 간격은 가이드 값으로 정함 |
+| 로그인 (2026-11-03, 12-08 앱 버전 `.app-ver` 맨 아래 추가) | `page/login.jsp` | Figma 최종에 없음 → PC `bluebell/page/login.jsp` 내용 + 가이드 기준. 바탕 #f5f7fa(splash와 같음), 위 로고, Login 오른쪽 끝 언어 아이콘, 체크는 **자동 로그인**(Figma 이전시안 설치 안내 그림 기준). 간격은 가이드 값으로 정함 |
 | 메인 | `page/main.jsp` | 프로필·배지, 학습현황 차트, 진행현황, 공지/FAQ, 추천 교육 2종, 바로가기 배너, 푸터 |
 | 알림 (팝업) | `page/popup/alarm.jsp` | 헤더 종 아이콘으로 열림, 읽은 알림 `li.read` |
 

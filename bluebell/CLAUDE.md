@@ -32,6 +32,7 @@
 - `conf/Catalina/localhost/ROOT.xml` → `<Context docBase="C:/work/Intobe" />` (ROOT 컨텍스트)
 - 주소 = `http://localhost:8080/` + docBase 아래 경로. **`/Intobe`를 붙이면 404**
 - 켜기: `JAVA_HOME=C:\Program Files\Java\jdk-27.0.1.0.3` 설정 후 `bin\catalina.bat run` (startup.bat은 명령 창이 닫히면 같이 꺼짐)
+  - `CATALINA_HOME is not defined correctly`가 나오면 `CATALINA_HOME=C:\tools\apache-tomcat-10.1.61`도 설정 (C 드라이브 컴퓨터, 2026-12-08)
   - PC 메인: http://localhost:8080/bluebell/page/main.jsp
   - PC path: http://localhost:8080/bluebell/path/
   - 앱 path: http://localhost:8080/bluebell/app/path/
@@ -68,6 +69,7 @@
 - [ ] `page/login.jsp` placeholder가 `비밀번호를 입력하세요!`로 되어 있음 (10/27·10/29 "test" 커밋에서 바뀐 것으로 보임) → 되돌릴지 사용자 확인
 - [ ] 개발자에게 전달: 선임 커밋 `c8bd243`(2025-12-12) 중 운영에 빠진 것 — 탭 버튼 좌우 여백 `--tab-btn-pd-x: 20px`(운영 0), PC My 학습현황 `.main-learning-stat` 글자 15px·자간 -1px
 - [ ] PC `li.read` 파란 글씨, 모바일 알림(`m-alarm.jsp`) 미적용, PC 전체 Pretendard 전환 여부 (아래 PC 작업 기록 참고)
+- [ ] **12-07 수정요청 남은 것** (아래 2026-12-08 대화 기록): 5번 자격증 등록 팝업(제목 칸 줄이고 입력칸 넓히기), 6번 영문 정규과정 오른쪽 빈 칸 → 둘 다 **운영 소스 필요** (회사 컴퓨터 또는 `C:\work\bluebell` 받은 뒤). 개발자 전달 메시지 정리
 
 ## 대화 기록 (결정·설명·보류)
 
@@ -182,6 +184,20 @@
   - 07 탭 가로 스크롤은 PC 마우스로는 안 밀려 보임 (휠은 세로, 스크롤바 숨김) → Shift+휠 또는 F12 기기 모드 + 새로고침으로 확인 (사용자에게 안내함)
   - app은 PC `mobile.css`·`en.css`를 안 불러서 영향 없음 → GitLab `bluebell-mobile-app`은 안 올림
   - 퍼블 `status_list01.jsp` 첫 카드 썸네일 270px 고정으로 360에서 넘침은 퍼블 샘플 마크업 문제(개발 courseL은 `--m-thumb-w` 있음) — 이번엔 안 고침
+
+### 2026-12-08
+
+- **수정요청 PPT 받음** (Slack `부루벨_수정요청_20261207.pptx`, 9장, 개발서버 앱 12/07 스크린샷). 슬라이드는 PowerPoint로 PNG 내보내서 빨간 표시까지 확인. 판단:
+  - **퍼블**: 1 나의 학습 안쪽 탭(나의 교육체계/학습캘린더/나의…) 앱 서브 메뉴 모양 + 좌우 스와이프, 5-오른쪽 자격증 등록 팝업 제목 칸 줄이기, 6 영문 정규과정(Training Courses) 카드 오른쪽 빈 칸, 9 앱 버전 표시
+  - **개발**: "타이틀 안 나옴"(1·2·4·5, 탭 아래 제목 자리만 비어 있음 — 퍼블 CSS에 `.sub-tit` 숨기는 규칙 없음, 영문 정규과정은 `.sub-tit-02`만 보임), 2 전체 메뉴·헤더 "결재/이력관리" → "My team", 3 조직도 프로필 상세를 앱 헤더·탭 없이 상세 박스만(퍼블 `app/page/talent_detail.jsp` `closeBtn` 형태로 열기), 4 대시보드 데이터, 7 푸시 누르면 알림 화면, 8 조직도 로딩 15초·처음 확대
+- **1번 서브 메뉴 모양**: Figma "탭예시"(`1857:1211`)는 11-30에 이미 작업함 = `app/page/orgchart.jsp` `.tab-btn.org-tab` + `app/css/ui.css` `.tab-btn` (사용자 확인). 개발 화면에 적용이 안 된 것 → 개발자에게 전달
+- **1번 좌우 스와이프**: 퍼블 `page/schedule.jsp`에 확인용 탭 "나의 정보" 추가(개발 화면처럼 탭 3개, 사용자 요청) → 360에서 탭 줄 392 > 화면 330, 끝까지 밀면 62px 이동 = 퍼블은 밀림 (12-03 `mobile.css` `tab-menu-01` 폭 100% 덕분). 개발서버에 12-03 수정이 안 들어간 것으로 추정 → 개발자 확인 요청
+- **9번 앱 버전 "V1.0.0"** (시안 없음 → PPT 예시 위치, 작은 회색 글씨로 정함. 값은 개발 몫, 마크업에 주석)
+  - 앱 로그인 `app/page/login.jsp` 맨 아래 `.app-ver` (`app/css/custom.css`, 12px `--text-tertiary`, `margin-top: auto`로 화면 아래)
+  - 전체 메뉴 `page/popup/m-panel.jsp` 로그아웃 위 `.pn-ver` (`css/layout.css` 모바일 `#panel .pn-foot`, 3.33vmin #999, 아래 3.75vmin). `.pn-foot` 고정 높이 안에 들어감 확인
+  - 퍼블 전체 메뉴의 로그아웃이 글자로만 보이는 건 원래 그럼 (`btn-lgry` 스타일이 퍼블 css에 없음, 개발 화면은 회색 버튼)
+  - 앱 파일 변경 → GitLab `bluebell-mobile-app`에도 반영
+- 헤드리스 크롬 캡처 때 `--user-data-dir`를 재사용하면 예전 css가 캐시로 찍힘 → 새 폴더로 찍기
 
 ## PC 작업 기록
 

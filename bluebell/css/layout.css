@@ -138,6 +138,7 @@ body, #app {display:flex; flex-direction:column; place-content:space-between; fl
 		#panel .pn-cls {position:absolute; right:0; top:0; width: var(--init-header-height); height: var(--init-header-height); }
 		#panel .pn-foot { height: 36.11vmin; padding: 5.42vmin 5.56vmin 0; text-align: center; }
 		#panel .pn-foot .pn-copy {margin-top:3.75vmin; font-size:3.33vmin; color:#666;}
+		#panel .pn-foot .pn-ver { margin-bottom: 3.75vmin; font-size: 3.33vmin; color: #999; } /* 앱 버전: 로그아웃 위 (수정요청 1207 9번) */
 
 	/* Header - Panel Active */
 		#panel.active { translate: 0 0; transition: transform 0.3s ease; }

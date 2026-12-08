@@ -119,6 +119,7 @@
 		</ul>
 	</nav>
 	<div class="pn-foot">
+		<p class="pn-ver">V1.0.0</p><!-- 앱 버전 (값은 개발) -->
 		<a href="#" class="btn-lgry btn-size01 w100">로그아웃</a>
 		<p class="pn-copy">Copyright © All Right Reserved.</p>
 	</div>

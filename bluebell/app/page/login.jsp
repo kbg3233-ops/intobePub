@@ -27,5 +27,7 @@
 
 		<p class="login-note">※ 최초 접속시 비밀번호는 사번을 입력해 주세요.</p>
 	</div>
+
+	<p class="app-ver">V1.0.0</p><!-- 앱 버전 (값은 개발) -->
 </main>
 <%@ include file="../inc/global_footer.jsp" %>
