@@ -70,7 +70,7 @@
 - [ ] 개발자에게 전달: 선임 커밋 `c8bd243`(2025-12-12) 중 운영에 빠진 것 — 탭 버튼 좌우 여백 `--tab-btn-pd-x: 20px`(운영 0), PC My 학습현황 `.main-learning-stat` 글자 15px·자간 -1px
 - [ ] PC `li.read` 파란 글씨, 모바일 알림(`m-alarm.jsp`) 미적용, PC 전체 Pretendard 전환 여부 (아래 PC 작업 기록 참고)
 - [x] 12-07 수정요청 퍼블 몫(1·5·6·9) 완료 (2026-12-08, 아래 대화 기록)
-- [ ] **개발자에게 전달**: 12-07 수정요청 결과 메시지 (12-08 사용자에게 초안 줌) — 12-03·12-08 `mobile.css`·`en.css` 반영, 1번 `.tab-btn` 적용, 9번 버전 값, 타이틀 안 나옴 확인, 2·3·4·7·8번
+- [ ] **개발자에게 전달**: 12-07 수정요청 결과 (12-08 "작업별 전달 목록" 정리함, 아래 대화 기록) — 12-03·12-08 css 반영, 1번 `.tab-btn` 적용, 9번 버전 값. 개발 확인 요청(타이틀 안 나옴, 2·3·4·7·8번)은 따로
 
 ## 대화 기록 (결정·설명·보류)
 
@@ -207,6 +207,15 @@
   - 회귀 확인: 퍼블 12개 화면(bbk01·02·03·05, contents_l, main, payment_list, regcourse, status_list01·05, studyAppraisal, studySystem)에 en.css 붙여 360 폭 → 수정 전후 결과 같음 (페이지 넘침 없음, 가로 스크롤 영역만 넓음)
   - `box-type-01-02`는 영문 `eduEva`, `eduSys`, `applyF`에도 쓰임 (따로 캡처 안 함)
 - 확인용 테스트 폴더 `bluebell/_test1208/`(개발 마크업 재현) 사용 후 삭제
+- **개발 전달 형식** (사용자 요청): 길게 설명하지 말고 **작업별로 "화면 파일 / CSS / 작업내용"** 간결하게. 운영 소스 확인 결과 12-01 작업까지는 운영에 반영돼 있음 → 12-03·12-08 것만 전달
+- **작업별 전달 목록** (12-08 정리, 사용자에게 줌)
+  1. 서브 메뉴 버튼형 탭 (11/30): 화면 `app/page/orgchart.jsp` / CSS `app/css/ui.css`(.tab-btn), `app/css/custom.css`(.org-tab) / JS `app/js/front.js` / 화면 안쪽 탭을 버튼형으로
+  2. 탭 메뉴 좌우 스와이프 (12/03): 화면 나의 대시보드(roadmapL.jsp)·학습캘린더 등 tab-menu-01 / CSS `css/mobile.css` / 탭이 길면 좌우로 밀림
+  3. 앱 버전 표시 (12/08): 화면 `app/page/login.jsp`, `page/popup/m-panel.jsp` / CSS `app/css/custom.css`(.app-ver), `css/layout.css`(.pn-ver) / V1.0.0 자리 (값은 개발)
+  4. 자격증·어학 등록 팝업 (12/08): 화면 certPop.jsp·langPop.jsp(수정 없음) / CSS `css/mobile.css` / 제목 칸 줄이고 입력칸 넓힘
+  5. 영문 정규과정 빈 칸 (12/08): 화면 applyI.jsp(수정 없음) / CSS `css/en.css` / 카드 폭, 영문 좌우 여백 국문과 같게
+  6. 웹 테스트 결함 (12/03): 설문·마이팀·인재역량·교육제도·교육평가·과정이력·결재내역(수정 없음) / CSS `css/mobile.css`, `css/en.css` / 모바일 줄바꿈·폭·간격
+  - 반영 파일: `css/mobile.css`, `css/en.css`, `css/layout.css`(통째 교체), `m-panel.jsp`(운영 JSP 구조 달라 한 줄만 추가). 앱 파일은 GitLab `bluebell-mobile-app`에 이미 있음. `page/schedule.jsp` "나의 정보" 탭은 퍼블 확인용이라 전달 안 함
 
 ## PC 작업 기록
 
