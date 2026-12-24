@@ -277,6 +277,7 @@ img.en { display: inline-block !important; }
     /* 모바일 메뉴 패널이 화면을 넘지 않도록 body overflow 설정 */
     body {
         overflow-x: hidden !important;
+        overflow-x: clip !important; /* 2026-12-24 테스트 이슈 15번: hidden이면 영문만 헤더 sticky가 풀림 → mobile.css와 같게 clip (미지원 브라우저는 위 hidden) */
     }
 
     /* courseL.do 탭 메뉴 - 모바일에서 스크롤 가능하게 */
@@ -843,5 +844,29 @@ img.en { display: inline-block !important; }
     /* 위 "Page 17" 버튼 칸 width: auto 때문에 Enter 버튼이 글자 폭으로 줄어듦 → 마크업의 --m-w (국문과 같게) */
     .sub-contents li.box-type-01 > div:last-child > div[style*="--dp: grid"] {
         width: var(--m-w, auto) !important;
+    }
+}
+
+/* 2026-12-24 모바일앱 테스트 이슈 13번: 영문 나의 학습 카드 항목명·값 정렬 어긋남 (study/cos/roadmapL.jsp, approval/hist/memberHistL.jsp)
+   위 "My Learning history 페이지"·"mark-v-bar-01 가로 배치" 규칙이 항목을 "라벨 위 / 값 아래"(column)로 바꾸는데
+   ① marker 공통 place-items: center가 남아 라벨·값이 칸 가운데 (과정명 값만 왼쪽)
+   ② 두 번째 칸 앞 구분선(:before)이 세로 배치에서 한 줄을 차지해 오른쪽 칸이 한 칸씩 내려감 → 왼쪽 정렬 + 구분선 숨김 + 줄 사이 간격 */
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+    #m-inHouseEduBody .mark-v-bar-01 > span,
+    #m-myPickBody .mark-v-bar-01 > span,
+    #m-myPickEduBody .mark-v-bar-01 > span {
+        place-items: flex-start !important;
+        align-items: flex-start !important;
+        text-align: left;
+    }
+    #m-inHouseEduBody .mark-v-bar-01 > span:before,
+    #m-myPickBody .mark-v-bar-01 > span:before,
+    #m-myPickEduBody .mark-v-bar-01 > span:before {
+        display: none !important;
+    }
+    #m-inHouseEduBody .mark-v-bar-01 + .mark-v-bar-01,
+    #m-myPickBody .mark-v-bar-01 + .mark-v-bar-01,
+    #m-myPickEduBody .mark-v-bar-01 + .mark-v-bar-01 {
+        margin-top: 2.22vmin;
     }
 }

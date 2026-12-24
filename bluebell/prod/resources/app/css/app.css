@@ -1,0 +1,128 @@
+/* App-phone chrome: intobePub bluebell/app tokens, bounded to its 480px canvas. */
+body.app-phone {
+    --app-unit: calc(min(100vw, 480px) / 375);
+    --app-brand-dark: #003349;
+    --app-primary: #6898ad;
+    --app-muted: #a0b5be;
+    --app-border: #ececec;
+    --app-tabbar-height: calc(67 * var(--app-unit));
+    --app-safe-top: env(safe-area-inset-top);
+    --app-safe-bottom: env(safe-area-inset-bottom);
+}
+/* Android 앱은 네이티브가 시스템 바 영역을 이미 비워 두므로, 최신 WebView가 넘기는 inset을 다시 더하지 않는다. */
+body.app-phone.app-android { --app-safe-top: 0px; --app-safe-bottom: 0px; }
+body.app-phone #container { padding-bottom: calc(var(--app-tabbar-height) + var(--app-safe-bottom)); }
+body.app-phone .app-header { position: sticky; top: 0; z-index: 90; width: 100%; max-width: 480px; margin: 0 auto; padding-top: var(--app-safe-top); background: white; color: #333; }
+/* [퍼블 2026-12-24 테스트 이슈 15번] 스크롤을 내리면 헤더(제목·탭)를 위로 숨기고, 올리면 다시 보임. 국문·영문, 세로·가로 모두 같게. 상태바 자리(safe-top)는 남김. 클래스는 app.js에서 붙임 */
+body.app-phone .app-header { transition: translate .25s ease; }
+body.app-phone.app-header-hide .app-header { translate: 0 calc(-100% + var(--app-safe-top)); }
+body.app-phone .app-header-inner { display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center; min-height: calc(60 * var(--app-unit)); padding: 0 calc(12 * var(--app-unit)); }
+body.app-phone .app-header.h-main { background: var(--app-brand-dark); color: white; }
+body.app-phone .h-main .app-header-inner { grid-template-columns: minmax(0, 1fr) 88px; }
+body.app-phone .app-header .h-logo { min-width: 0; }
+body.app-phone .app-header .h-logo img { display: block; width: min(100%, calc(160 * var(--app-unit))); height: auto; }
+body.app-phone .app-header .h-title { font-size: calc(18 * var(--app-unit)); line-height: 1.4; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+body.app-phone .app-header .h-util { position: relative; display: flex; align-items: center; width: 88px; }
+body.app-phone .app-header button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: inherit; }
+body.app-phone .app-header .btn-back { justify-self: start; }
+body.app-phone .app-header i { display: block; width: 26px; height: 26px; background: currentColor; -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
+body.app-phone .app-header .btn-back i { -webkit-mask-image: url('../images/ico/header/back.svg'); mask-image: url('../images/ico/header/back.svg'); }
+body.app-phone .app-header .btn-alarm i { -webkit-mask-image: url('../images/ico/header/bell.svg'); mask-image: url('../images/ico/header/bell.svg'); }
+body.app-phone .app-header .btn-lang i { -webkit-mask-image: url('../images/ico/header/globe.svg'); mask-image: url('../images/ico/header/globe.svg'); }
+body.app-phone .app-header.h-sub .h-util { color: var(--app-brand-dark); }
+body.app-phone .app-header .trans-list { display: none; position: absolute; z-index: 1; right: 0; top: 100%; min-width: 88px; padding: 12px 16px; border-radius: 8px; background: white; box-shadow: 0 5px 20px rgb(0 0 0 / 7%); font-size: 14px; color: #666; }
+body.app-phone .app-header .trans-list.active { display: block; }
+body.app-phone .app-header .trans-list a { display: flex; align-items: center; min-height: 44px; }
+body.app-phone .app-header .trans-list .active { font-weight: 700; color: var(--app-brand-dark); }
+body.app-phone .app-header .h-tab { position: relative; display: flex; gap: calc(16 * var(--app-unit)); overflow-x: auto; white-space: nowrap; padding: 0 calc(20 * var(--app-unit)); border-bottom: 1px solid var(--app-border); scrollbar-width: none; }
+body.app-phone .app-header .h-tab::-webkit-scrollbar { display: none; }
+body.app-phone .app-header .h-tab a { flex: 0 0 auto; padding: 12px 0 8px; border-bottom: 2px solid transparent; font-size: calc(14 * var(--app-unit)); line-height: 22px; font-weight: 600; color: var(--app-muted); }
+body.app-phone .app-header .h-tab a.on { color: var(--app-brand-dark); border-bottom-color: var(--app-brand-dark); }
+body.app-phone .app-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; width: 100%; max-width: 480px; margin: 0 auto; background: white; border-top: 1px solid var(--app-border); }
+body.app-phone .tabbar { display: flex; margin: 0; padding: 0 calc(10 * var(--app-unit)) var(--app-safe-bottom); list-style: none; }
+body.app-phone .tabbar > li { flex: 1; min-width: 0; }
+body.app-phone .tabbar a,
+body.app-phone .tabbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(6 * var(--app-unit)); width: 100%; height: calc(var(--app-tabbar-height) - 1px); font-weight: 600; font-size: max(10px, calc(10 * var(--app-unit))); line-height: 1.4; color: #666; white-space: nowrap; }
+body.app-phone .tabbar .on a { color: var(--app-primary); }
+body.app-phone .tabbar i { display: block; flex-shrink: 0; width: calc(26 * var(--app-unit)); height: calc(26 * var(--app-unit)); background: currentColor; -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
+body.app-phone .tabbar .tb-home i { -webkit-mask-image: url('../images/ico/tabbar/home.svg'); mask-image: url('../images/ico/tabbar/home.svg'); }
+body.app-phone .tabbar .tb-course i { -webkit-mask-image: url('../images/ico/tabbar/course.svg'); mask-image: url('../images/ico/tabbar/course.svg'); }
+body.app-phone .tabbar .tb-study i { -webkit-mask-image: url('../images/ico/tabbar/study.svg'); mask-image: url('../images/ico/tabbar/study.svg'); }
+body.app-phone .tabbar .tb-team i { -webkit-mask-image: url('../images/ico/tabbar/team.svg'); mask-image: url('../images/ico/tabbar/team.svg'); }
+body.app-phone .tabbar .tb-news i { -webkit-mask-image: url('../images/ico/tabbar/news.svg'); mask-image: url('../images/ico/tabbar/news.svg'); }
+body.app-phone .tabbar .tb-all i { -webkit-mask-image: url('../images/ico/tabbar/all.svg'); mask-image: url('../images/ico/tabbar/all.svg'); }
+body.app-phone .app-header a:focus-visible,
+body.app-phone .app-header button:focus-visible,
+body.app-phone .tabbar a:focus-visible,
+body.app-phone .tabbar button:focus-visible { outline: 2px solid var(--app-primary); outline-offset: -2px; }
+
+/* Existing panel and alert rules, scoped independently of viewport breakpoints. */
+body.app-phone #panel { display: none; flex-direction: column; place-content: space-between; position: fixed; z-index: 1000; left: max(0px, calc((100vw - 480px) / 2)); top: 0; width: 100%; max-width: 480px; height: 100dvh; background: white; translate: 0 0; }
+body.app-phone #panel.active { display: flex; visibility: visible; translate: 0 0; }
+body.app-phone #panel .pn-head { flex: 0 0 auto; background: white; border-bottom: 1px solid #e2e2e2; width: 100%; height: auto; padding: min(18.06vmin, 86.69px) min(5vmin, 24px) min(5vmin, 24px); }
+body.app-phone #panel .pn-head > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+body.app-phone #panel .pn-head > div > div { display: flex; align-items: center; gap: min(4.44vmin, 21.31px); }
+body.app-phone #panel .user-thumb { flex-shrink: 0; width: min(16.67vmin, 80.02px); height: min(16.67vmin, 80.02px); }
+body.app-phone #panel .user-thumb img { width: 100%; height: 100%; border-radius: 50%; }
+body.app-phone #panel .pn-usrnm { font-size: min(5vmin, 24px); font-weight: bold; color: #000; }
+body.app-phone #panel .pn-usrtm { margin-top: min(1.94vmin, 9.31px); font-size: min(4.17vmin, 20.02px); }
+body.app-phone #panel .h-gnb { display: block; overflow-y: auto; flex: 1; min-height: 0; height: auto; }
+body.app-phone #panel .h-gnb .h-od-menu { display: block; flex: unset; width: 100%; height: auto; }
+body.app-phone #panel .h-gnb .h-td-menu { display: grid; font-size: min(3.33vmin, 15.98px); padding: 0 min(2.78vmin, 13.34px); }
+body.app-phone #panel .h-gnb .h-td-menu > li > a { display: flex; align-items: center; min-height: 44px; height: min(10vmin, 48px); color: #767676; }
+body.app-phone #panel .h-gnb .h-td-menu > li > a:hover,
+body.app-phone #panel .h-gnb .h-td-menu > li.active > a { color: var(--app-primary); }
+body.app-phone #panel .pn-cls { position: absolute; right: 0; top: 0; width: 56px; height: 56px; }
+body.app-phone #panel .pn-foot { flex-shrink: 0; height: auto; padding: min(5.42vmin, 26.02px) min(5.56vmin, 26.69px) max(12px, var(--app-safe-bottom)); text-align: center; }
+body.app-phone #panel .pn-foot .pn-copy { margin-top: min(3.75vmin, 18px); font-size: min(3.33vmin, 15.98px); color: #666; }
+body.app-phone #panel .pn-foot > a { display: flex; align-items: center; justify-content: center; min-height: 44px; background: #f5f5f5; }
+body.app-phone #panel .aco-type-m-panel-menu { --aco-head-ft-c: #999; --aco-head-ft-s: min(3.89vmin, 18.67px); --aco-head-pd-x: min(5vmin, 24px); --aco-head-h: min(14.58vmin, 69.98px); --aco-cont-bg-c: #f9f9f9; --aco-cont-ft-c: #767676; --aco-cont-pd-a: min(4.58vmin, 21.98px); --aco-bp-x: var(--bp-150); --aco-icon-w: min(3.33vmin, 15.98px); --aco-icon-h: min(1.94vmin, 9.31px); }
+body.app-phone #panel .aco-type-m-panel-menu .aco-item.active .aco-head { color: black; }
+
+/* #alarmPop itself has .mobile, so its display must also override device.css. */
+body.app-phone #alarmPop { display: none; position: fixed; z-index: 1010; top: 0; left: max(0px, calc((100vw - 480px) / 2)); width: 100%; max-width: 480px; height: 100dvh; --pop-w: 100%; --pop-h: 100dvh; --pop-bd-r: 0; --pop-head-ft-s: min(4.17vmin, 20.02px); --pop-head-h: min(13.89vmin, 66.67px); --pop-head-pd-l: min(5.56vmin, 26.69px); --pop-cont-pd-x: min(5vmin, 24px); --pop-close-w: min(4.17vmin, 20.02px); --pop-close-h: min(4.17vmin, 20.02px); }
+body.app-phone #alarmPop.active { display: block; visibility: visible; }
+body.app-phone #alarmPop.active .part-wrap { left: 0 !important; top: 0 !important; translate: none !important; width: 100% !important; max-width: 100% !important; height: 100%; border: 0 !important; }
+body.app-phone #alarmPop .part-head { padding-top: var(--app-safe-top); }
+body.app-phone #alarmPop .part-cont { min-height: 0; padding-bottom: max(16px, var(--app-safe-bottom)); }
+body.app-phone #alarmPop .m-alarm-lang { display: flex; place-items: center; gap: min(2.78vw, 13.34px); padding: min(4.44vw, 21.31px) min(5.56vw, 26.69px); border-radius: min(1.11vw, 5.33px); background: #f5f7fa; }
+body.app-phone #alarmPop .m-alarm-lang > div:first-child { flex: 1; min-width: 0; }
+body.app-phone #alarmPop .m-alarm-lang .tit { display: flex; place-items: center; gap: min(1.67vw, 8.02px); font-weight: bold; font-size: min(4.44vw, 21.31px); color: #222; }
+body.app-phone #alarmPop .m-alarm-lang .tit .ic-bell { zoom: .62; }
+body.app-phone #alarmPop .m-alarm-lang .tit .ic-bell:before { filter: invert(1) brightness(.2); }
+body.app-phone #alarmPop .m-alarm-lang .desc { margin-top: min(1.67vw, 8.02px); font-size: min(3.33vw, 15.98px); color: #999; word-break: keep-all; }
+body.app-phone #alarmPop .seg-toggle button { height: min(6.67vw, 32.02px); padding-inline: min(2.38vw, 11.42px); font-size: min(3.33vw, 15.98px); }
+body.app-phone #alarmPop .m-alarm-head { display: flex; place-items: flex-end; place-content: space-between; margin-top: min(8.89vw, 42.67px); }
+body.app-phone #alarmPop .m-alarm-head .list-count { display: flex; place-items: center; gap: min(1.11vw, 5.33px); font-weight: 600; font-size: min(3.89vw, 18.67px); line-height: min(5.56vw, 26.69px); color: #333; }
+body.app-phone #alarmPop .m-alarm-head .list-count em { font-style: normal; color: #999; }
+body.app-phone #alarmPop .m-alarm-head .btn-del-all { font-weight: 500; font-size: min(3.89vw, 18.67px); line-height: min(5.56vw, 26.69px); color: #666; }
+body.app-phone #alarmPop .h-alarm-list { display: flex; flex-direction: column; gap: min(3.33vw, 15.98px); margin-top: min(3.33vw, 15.98px); }
+body.app-phone #alarmPop .h-alarm-list > li { padding: min(4.44vw, 21.31px) min(5.56vw, 26.69px); border: 1px solid #ececec; border-radius: min(1.11vw, 5.33px); font-size: min(3.89vw, 18.67px); color: #999; }
+body.app-phone #alarmPop .h-alarm-list .alarm-list { display: flex; place-items: center; gap: min(3.33vw, 15.98px); }
+body.app-phone #alarmPop .h-alarm-list .txt { flex: 1; min-width: 0; }
+body.app-phone #alarmPop .h-alarm-list .txt a { display: block; }
+body.app-phone #alarmPop .h-alarm-list .txt a.alarm-link { display: flex; align-items: center; gap: .5em; }
+body.app-phone #alarmPop .h-alarm-list .subject { font-weight: 300; font-size: min(3.89vw, 18.67px); line-height: min(5.56vw, 26.69px); color: #999; word-break: keep-all; overflow-wrap: anywhere; }
+body.app-phone #alarmPop .h-alarm-list .subject.active { font-weight: 600; color: var(--mc); }
+body.app-phone #alarmPop .h-alarm-list .date { margin-top: min(1.67vw, 8.02px); font-size: min(3.33vw, 15.98px); line-height: min(4.44vw, 21.31px); color: #999; }
+body.app-phone #alarmPop .h-alarm-list li.read .date { color: #666; }
+body.app-phone #alarmPop .h-alarm-list .btn-del { flex-shrink: 0; height: min(7.78vw, 37.34px); padding-inline: min(4.44vw, 21.31px); border-radius: min(.83vw, 3.98px); background: #f5f5f5; font-weight: 500; font-size: min(3.89vw, 18.67px); line-height: min(5.56vw, 26.69px); color: #333; white-space: nowrap; }
+
+/* 화면 안쪽 탭 버튼형 (수정요청 1207 1번, 퍼블 app/css/ui.css .tab-btn): 높이 34, 회색 버튼, 선택 시 남색 */
+body.app-phone .tab-menu-01 { --tab-menu-bd-b-w: 0; gap: calc(6 * var(--app-unit)) !important; padding-block: calc(12 * var(--app-unit)); background: transparent; }
+body.app-phone .tab-menu-01 > li { min-width: 0 !important; }
+body.app-phone .tab-menu-01 > li:after { display: none !important; }
+body.app-phone .tab-menu-01 > li > a,
+body.app-phone .tab-menu-01 > li > button { height: calc(34 * var(--app-unit)); padding: 0 calc(14 * var(--app-unit)) !important; border-radius: calc(6 * var(--app-unit)); background: var(--app-border); font-weight: 500; font-size: calc(14 * var(--app-unit)); line-height: calc(34 * var(--app-unit)); color: #666; }
+body.app-phone .tab-menu-01 > li.active > a,
+body.app-phone .tab-menu-01 > li.active > button,
+body.app-phone .tab-menu-01 > li > a.on { background: var(--app-brand-dark); color: white; }
+/* [퍼블 2026-12-24 테스트 이슈 13번] 영문: en.css "탭 메뉴 전체 너비 및 균등 분할"(li 50%, a padding 10px 5px)이 위 버튼형 탭을 덮어 버튼이 겹치고 글자가 잘림·아래로 쏠림
+   → 앱에서는 국문과 같게 글자 폭 버튼 + 넘치면 가로 스크롤 (en.css는 모바일 웹용이라 그대로 둠) */
+body.app-phone .sub-contents .tab-wrap ul.tab-menu-01 { overflow-x: auto !important; scrollbar-width: none; }
+body.app-phone .sub-contents .tab-wrap ul.tab-menu-01::-webkit-scrollbar { display: none; }
+body.app-phone .sub-contents .tab-wrap ul.tab-menu-01 > li { flex: 0 0 auto !important; width: auto !important; max-width: none !important; }
+body.app-phone .sub-contents .tab-wrap ul.tab-menu-01 > li > a { width: auto !important; padding: 0 calc(14 * var(--app-unit)) !important; }
+
+/* 전체 메뉴 앱 버전: 로그아웃 위 (수정요청 1207 9번) */
+body.app-phone #panel .pn-foot .pn-ver { margin-bottom: calc(13.5 * var(--app-unit)); font-size: calc(12 * var(--app-unit)); color: #999; }

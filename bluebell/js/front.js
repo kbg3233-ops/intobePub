@@ -75,13 +75,17 @@ $.fn.gnb = function () {
 		$gnb = $obj.find(".h-gnb-wrap")
 	;
 
-	$gnb.on("mouseenter", function () {
-		$hSubMenu.addClass("active");
-	});
+	// 앱 태블릿은 오버 대신 탭으로 열고 닫는다 (운영 resources/app/js/tabletGnb.js)
+	// 2026-12-24 테스트 이슈 16번: 운영은 여기서 return 해서 아래 gnbSubWidth(폭 맞춤)까지 건너뜀 → 오버 바인딩만 건너뛰게 변경
+	if (!$("body").hasClass("app-tablet")) {
+		$gnb.on("mouseenter", function () {
+			$hSubMenu.addClass("active");
+		});
 
-	$(".h-wrap").on("mouseleave", function () {
-		$hSubMenu.removeClass("active");
-	});
+		$(".h-wrap").on("mouseleave", function () {
+			$hSubMenu.removeClass("active");
+		});
+	}
 
 	// 하위 메뉴 칸 폭(--w)을 위 메뉴 폭에 맞춤 → 하위 메뉴 가운데가 위 메뉴 가운데와 맞음 (운영 handleMenuWidth와 같은 역할, 2026-12-01)
 	function gnbSubWidth() {
@@ -96,6 +100,14 @@ $.fn.gnb = function () {
 	gnbSubWidth();
 	$(window).on("resize load", gnbSubWidth);
 	if (document.fonts && document.fonts.ready) document.fonts.ready.then(gnbSubWidth);
+	// 2026-12-24 테스트 이슈 16번: iPad 회전 직후에는 크기가 늦게 바뀌어 resize 때 잰 폭이 틀릴 수 있음 → 회전 뒤 한 번 더 잼
+	$(window).on("orientationchange", function () {
+		setTimeout(gnbSubWidth, 300);
+	});
+	// 위 메뉴 폭이 바뀌면(회전·글꼴·확대) 바로 다시 잼
+	if (window.ResizeObserver && $gnb.find(".h-gnb")[0]) {
+		new ResizeObserver(gnbSubWidth).observe($gnb.find(".h-gnb")[0]);
+	}
 };
 
 /* Main Header */

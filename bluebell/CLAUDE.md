@@ -217,6 +217,30 @@
   6. 웹 테스트 결함 (12/03): 설문·마이팀·인재역량·교육제도·교육평가·과정이력·결재내역(수정 없음) / CSS `css/mobile.css`, `css/en.css` / 모바일 줄바꿈·폭·간격
   - 반영 파일: `css/mobile.css`, `css/en.css`, `css/layout.css`(통째 교체), `m-panel.jsp`(운영 JSP 구조 달라 한 줄만 추가). 앱 파일은 GitLab `bluebell-mobile-app`에 이미 있음. `page/schedule.jsp` "나의 정보" 탭은 퍼블 확인용이라 전달 안 함
 
+### 2026-12-24
+
+- **모바일앱 테스트 이슈 리포트** (Google 시트 "Bluebell Edu 모바일앱 테스트 이슈 리포트", 공유 링크로 CSV 내려받아 읽음, 26건). 조치 담당 "퍼블" = 13·14·15·16번 (나머지는 웹·앱 개발)
+- **D 드라이브 컴퓨터에 운영 소스 받음**: `D:\work\bluebell` (`git clone --depth 1`, 운영 커밋 `e825b5d` 2026-12-23, 비교용). 이 컴퓨터에서도 GitLab 접속 됨
+- **운영 소스는 절대 직접 수정하지 않는다** (사용자 강조). 운영에만 있는 파일을 고쳐야 하면 퍼블 폴더에 **복사본**을 두고 작업 → 개발자에게 전달만
+  - 복사본 폴더: `bluebell/prod/resources/app/css/app.css`, `bluebell/prod/resources/app/js/app.js` (운영 같은 경로, 원본 커밋 `e825b5d`). 고친 곳은 `[퍼블 2026-12-24 …]` 주석
+- **운영 앱 구조 (12-15~18 개발자가 추가)**: 폰 앱 = PC 반응형 화면 + 앱 전용 헤더 `.app-header`·하단 메뉴 `.app-tabbar` (`resources/app/css/app.css`, `app/js/app.js`, `layout/app/appHeader.jsp`·`appTabbar.jsp`, `template.jsp`가 User-Agent로 `body.app-phone`). 태블릿 앱 = viewport `width=1280` 고정 PC 화면 + `body.app-tablet` (`tabletGnb.js`/`.css`, 메뉴 탭으로 열기). 퍼블 `bluebell/app/`은 시안용 별도 화면이고 운영은 위 파일을 씀
+- **15번 헤더 고정** (사용자 결정 "B, 스크롤 시 상단 헤더 숨김, 국문·영문 같게"):
+  - 원인: `en.css` 모바일 `body { overflow-x: hidden !important }`가 `mobile.css`의 `clip`을 덮어 영문만 헤더 sticky가 풀림 → 퍼블 `css/en.css`에 `overflow-x: clip` 추가
+  - 스크롤 내리면 헤더(제목·탭)가 위로 숨고 올리면 다시 보임: `app.css` 복사본 `.app-header-hide`, `app.js` 복사본 스크롤 방향 감지 (8px 이상 움직일 때, 헤더 높이보다 내려갔을 때만, 상태바 자리는 남김). 세로·가로 같은 동작
+  - 확인: `_test1224/header.html` 375×700·800×360, 국문·영문, 수정 전(영문 헤더가 같이 올라감 -600) → 후(숨김 -122 / 다시 보임 0)
+- **16번 iPad 회전 메뉴 어긋남**: 운영 `front.js` `$.fn.gnb`가 `app-tablet`이면 맨 앞에서 `return` → 오버 바인딩뿐 아니라 하위 메뉴 폭 맞춤 `gnbSubWidth`까지 안 돎 (태블릿은 `header.jsp` `handleMenuWidth` 고정 폭(국문)/폭 없음(영문)만 씀). 퍼블 `js/front.js`: 운영 줄을 가져오되 오버 바인딩만 건너뛰게, 회전 후 300ms 다시 재기 + `ResizeObserver`로 위 메뉴 폭 바뀌면 다시 재기
+  - 확인: `_test1224/tablet.jsp`(body `app-tablet`) 1280 → 수정 전 마지막 칸 142 vs 111.5, 후 모두 일치. 실제 iPad 회전은 재현 못 함
+- **13번 영문 탭** (앱 화면 안쪽 버튼형 탭 `tab-menu-01`): `en.css` "탭 메뉴 전체 너비 및 균등 분할"(li 50%, a padding 10px 5px)이 앱 버튼형 탭을 덮어 버튼 겹침·글자 아래 쏠림 → `app.css` 복사본에서 앱만 국문처럼 글자 폭 + 가로 스크롤 (`en.css`는 모바일 웹용이라 그대로)
+  - 실제 360에서 수정 전 버튼이 반 칸(50%) 고정이라 "My Learning"까지만 보임 = 고객 'My Learning his…'. 앱 헤더 탭 `.h-tab`은 360에서도 밀면 다 보임 → 13번 탭은 이 버튼 탭 문제로 정리
+  - 영문 나의 학습 카드 "항목명·값 정렬 어긋남": `en.css`가 항목을 라벨 위/값 아래(column)로 바꾸는데 marker `place-items: center`가 남아 가운데 정렬 + 두 번째 칸 앞 구분선(:before)이 한 줄을 차지해 오른쪽 칸이 한 칸씩 내려감 → 퍼블 `css/en.css` 맨 끝: 왼쪽 정렬, 구분선 숨김, 줄 간격 2.22vmin (`#m-inHouseEduBody`·`#m-myPickBody`·`#m-myPickEduBody`)
+- **14번 국문 단어 중간 줄바꿈** (사용자: 캡처 기다리지 말고 파일 열어서 파악) → 운영 화면 JSP를 찾아 **운영 CSS 복사본**(`_test1224/prod_css/`, `prod_head.js`가 template.jsp 순서로 불러옴)으로 재현 후 퍼블 `css/mobile.css` 맨 끝 "2026-12-24" 블록에 수정
+  - 과정소개 = `study/room/info/couseInfo.jsp`(+`inc/studyInfo.jsp`): "진행중" `.brd-lst-01-01 .brd-meta strong` nowrap / 수료기준 표 `tbl-type-02`(이 화면만 씀) 값 칸 40px → 라벨 col `--m-w: 32vmin` 풀고 th nowrap, td keep-all, em nowrap
+  - 나의 학습 = `study/cos/roadmapL.jsp` 모바일 카드(JS로 만듦, 같은 카드 `approval/hist/memberHistL.jsp`) / 결재 참조자 = `approval/popup/aprvReqPop.jsp` `#refBmkTbl-m`: marker 공통 `[class*="mark-"] > * { display: flex }`라 라벨 글자와 값 `<b>`가 같이 줄어듦 + 12-03 `overflow-wrap: anywhere`가 최소 폭을 한 글자로 → '과정/명', 'Manage/r'. `li.box-type-01 .mark-v-bar-01 > span` keep-all + break-word, `> b` min-width 0 (라벨 그대로·값만 줄바꿈·안 들어가는 항목은 통째로 다음 줄). 번호 "10"→"1/0"도 `.part-slt-txt` nowrap
+  - 결재내역 결재구분 = `approval/approvalL.jsp` nice-select (2칸이라 좁음): 기본 글자 크기에서는 딱 맞고, **휴대폰 글자 크게** 하면 목록 "신/청" 글자 단위·선택 칸 잘림 → `.option` keep-all + line-height 1.4 + 위아래 3.47vmin(한 줄 높이 45 그대로), `.current` nowrap(말줄임). 전체 nice-select에 걸림
+- **헤드리스 크롬 창은 최소 폭 500px** → `--window-size=360`으로 찍어도 500으로 렌더링됨. 좁은 폭은 `_test1224/frame.html?w=360&src=…`(iframe)로 찍기 (`shot.ps1`)
+- 확인용 `bluebell/_test1224/` (compare.html, header.html, tabs.html, p_roadmap·p_courseinfo·p_approval.html, tablet.jsp 등, 운영 원본 복사 `front_prod.js`·`prod_before/`·`prod_css/` 포함) — 사용자 확인 후 삭제 (커밋하지 않기)
+  - 사용자에게는 **수정 전/후 나란히 + 볼 것 설명을 한 페이지에** (`compare.html`). 링크만 주면 무엇을 확인할지 모름 (사용자 피드백)
+
 ## PC 작업 기록
 
 ### 2026-10-30 알림 드롭다운 · 헤더 메뉴

@@ -1129,3 +1129,31 @@
 		.pop-type-01 .tbl-type-04 tbody th { white-space: normal !important; min-width: 0 !important; word-break: keep-all; } /* 영문 제목은 줄바꿈 */
 		.pop-type-01 .tbl-type-04 td [class*="form-txt"] input { width: 100%; }
 }
+
+/* 2026-12-24 모바일앱 테스트 이슈 14번 (국문 라벨·값 단어 중간 줄바꿈, 운영서버 앱 360~412) */
+@media screen and (max-width: 1024px), screen and (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+	/* 과정소개 (study/room/inc/studyInfo.jsp): 날짜 옆 "진행중"이 "진행/중"으로 갈라짐 → 한 덩어리 */
+		.brd-lst-01-01 .brd-meta strong { white-space: nowrap; }
+
+	/* 과정소개 (study/room/info/couseInfo.jsp, tbl-type-02는 이 화면만 씀): 썸네일 옆 표의 값 칸이 40px뿐이라 "100점(100%)"이 "10/0점"으로 끊김
+	   → 라벨 칸은 글자 폭(한 줄), 남는 폭은 값 칸으로. 값은 단어 단위 줄바꿈 */
+		.tbl-type-02 col[style*="--m-w"] { width: auto !important; }
+		.tbl-type-02 th { white-space: nowrap; padding-right: 2.78vmin; }
+		.tbl-type-02 td { word-break: keep-all; overflow-wrap: anywhere; }
+		.tbl-type-02 td em { white-space: nowrap; } /* 수료기준 "100점(100%)" 한 묶음 */
+
+	/* 나의 학습 카드 (study/cos/roadmapL.jsp #m-inHouseEduBody·#m-myPickBody, 같은 카드 approval/hist/memberHistL.jsp)
+	   결재 요청 참조자 (approval/popup/aprvReqPop.jsp #refBmkTbl-m 등):
+	   marker 공통 [class*="mark-"] > * { display: flex }라 "과정명"(글자)과 값 <b>가 나란히 줄어듦 → 값이 길면 라벨까지 "과정/명", 값 "Manage/r"로 끊김
+	   (12-03 overflow-wrap: anywhere가 최소 폭을 한 글자로 만듦)
+	   → 단어는 안 끊음: 라벨은 그대로, 값 <b>만 줄바꿈. 한 줄에 안 들어가는 항목(span)은 통째로 다음 줄로 (custom.css flex-wrap: wrap)
+	   → 띄어쓰기 없이 한 줄보다 긴 값만 마지막에 끊음 (break-word) */
+		li.box-type-01 .mark-v-bar-01 > span { max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+		li.box-type-01 .mark-v-bar-01 > span > b { flex: 0 1 auto; min-width: 0; }
+		li.box-type-01 .form-slt-chk .part-slt-txt { white-space: nowrap; } /* 번호 "10"이 "1/0"으로 끊김 */
+
+	/* 결재내역 결재구분 (approval/approvalL.jsp 등 nice-select 선택상자, 2칸 배치라 좁음): 휴대폰 글자가 크면 목록 "신/청" 글자 단위로 끊김, 선택된 칸은 말줄임 없이 잘림
+	   → 목록 항목은 단어 단위 줄바꿈 (줄 높이 45px 대신 1.4 + 위아래 여백, 한 줄일 때 높이는 그대로), 선택된 칸은 한 줄 + 말줄임(…) */
+		[class*="sel-type"] .nice-select .option { word-break: keep-all; line-height: 1.4; padding-top: 3.47vmin; padding-bottom: 3.47vmin; }
+		[class*="sel-type"] .nice-select .current { white-space: nowrap; word-break: normal; }
+}
